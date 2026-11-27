@@ -12,7 +12,7 @@ const WIDTHS = [1440, 1024, 768, 390];
 const SCALE = { md: 40, sm: 32, xs: 26 };
 
 const profile = `${tmpdir()}/lietuva-qa-${process.pid}`;
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=9333', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=9333', `--user-data-dir=${profile}`, ...(process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split('|') : []), 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let target;
 for (let i = 0; i < 50 && !target; i++) {

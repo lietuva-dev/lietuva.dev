@@ -215,3 +215,12 @@ html,body{overflow-x:clip}
 .ph>div{min-width:0}.ph small{display:block;overflow-wrap:anywhere}
 .page p,.page td{overflow-wrap:anywhere}
 @media (max-width:640px){.tt td:first-child{white-space:normal}.tt code{word-break:break-all}}
+.ph>div{min-width:0}.ph small{display:block;overflow-wrap:anywhere}
+.page p,.page td{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav .wrap{gap:12px}nav .right{gap:6px}
+  .brand{font-size:15px;gap:8px}
+  .tt td:first-child{white-space:normal}.tt code{word-break:break-all}
+}
+@media (max-width:360px){nav .pill{display:none}}
