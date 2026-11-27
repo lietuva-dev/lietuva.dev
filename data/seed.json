@@ -1,0 +1,27 @@
+{
+  "_comment": "Stand-in for each server's package.json `lietuva` field until the lietuva-mcp pull requests that add it are merged. A server's own field always wins over this file.",
+  "jar": {
+    "domain": "registrucentras.lt",
+    "description": "Register of Legal Entities: find a company by name or code, read its record and latest financial statements, and see whether it is late filing them.",
+    "tags": ["open data", "registry"],
+    "dataLicence": "Registrų centras open data, CC BY 4.0"
+  },
+  "autoplius": {
+    "domain": "autoplius.lt",
+    "description": "Search used cars on Autoplius.lt by price, year and mileage, and read a listing: specs, VIN as given, description.",
+    "tags": ["listings", "cars"],
+    "dataLicence": null
+  },
+  "senukai": {
+    "domain": "senukai.lt",
+    "description": "Search Senukai.lt products: regular and loyalty price, key specs, product link.",
+    "tags": ["e-commerce"],
+    "dataLicence": null
+  },
+  "vinted": {
+    "domain": "vinted.lt",
+    "description": "Search Vinted in any of 25 countries and read a listing: price, condition, brand, and whether it is still available.",
+    "tags": ["listings"],
+    "dataLicence": null
+  }
+}
