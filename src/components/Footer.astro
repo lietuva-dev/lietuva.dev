@@ -1,6 +1,6 @@
 ---
 import styles from '#components/Footer.module.css'
-import { SELAN } from '#lib/site.ts'
+import { EMAIL, SELAN } from '#lib/site.ts'
 ---
 <footer class={styles.footer}>
   <a class={styles.powered} href={SELAN}>
@@ -10,4 +10,5 @@ import { SELAN } from '#lib/site.ts'
       <span>selan<span class={styles.tld}>.ai</span></span>
     </span>
   </a>
+  <a class={styles.mail} href={`mailto:${EMAIL}`}>{EMAIL}</a>
 </footer>
