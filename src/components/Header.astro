@@ -16,10 +16,22 @@ import { ORGS } from '#lib/site.ts'
   </div>
 </header>
 <script>
+  // Flat once the pill would start to move: the gap between its margin and its sticky top.
   const header = document.querySelector<HTMLElement>('[data-header]')
   if (header) {
-    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 24)
+    let at = 0
+    const measure = () => {
+      const css = getComputedStyle(header)
+      at = parseFloat(css.marginTop) - parseFloat(css.top)
+    }
+    const update = () => header.toggleAttribute('data-flat', window.scrollY > at)
+    measure()
     update()
     window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', () => {
+      header.removeAttribute('data-flat')
+      measure()
+      update()
+    })
   }
 </script>
