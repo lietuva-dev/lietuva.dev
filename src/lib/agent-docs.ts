@@ -1,8 +1,45 @@
 // The Markdown and text that agents read: llms.txt, AGENTS.md, and a Markdown twin of every page.
 import { installText, type System } from '#lib/catalog.ts'
-import { CONTRIBUTING, DESCRIPTION, MISSION, ORGS, REPO, SITE, SUGGEST } from '#lib/site.ts'
+import { CONTRIBUTING, DESCRIPTION, MISSION, ORGS, REPO, SELAN, SITE, SUGGEST } from '#lib/site.ts'
 
 const cell = (s: string) => s.replace(/\|/g, '\\|')
+const npm = (pkg: string) => `https://www.npmjs.com/package/${pkg}`
+
+/** Every link worth following, in one list: the site's files, the code, each server, and how to help. */
+function links(systems: System[]): string {
+  return `## Links
+
+Site and agent files:
+- Home: ${SITE}
+- Home as Markdown: ${SITE}/index.md
+- llms.txt: ${SITE}/llms.txt
+- llms-full.txt: ${SITE}/llms-full.txt
+- AGENTS.md: ${SITE}/AGENTS.md
+- mcp.json: ${SITE}/mcp.json
+- sitemap.xml: ${SITE}/sitemap.xml
+
+Code:
+- lietuva-mcp, the MCP servers: ${ORGS.mcp}
+- lietuva-dev, this site: ${ORGS.dev}
+- This site's repository: ${REPO}
+- npm scope: https://www.npmjs.com/org/lietuva-mcp
+
+Servers:
+${systems
+  .map(
+    (s) =>
+      `- ${s.title} (\`${s.name}\`): page ${SITE}/mcp/${s.name}, Markdown ${SITE}/mcp/${s.name}.md, source ${s.repo}, npm ${npm(s.package)}, issues ${s.repo}/issues`
+  )
+  .join('\n')}
+
+Contribute:
+- How to contribute: ${CONTRIBUTING}
+- Suggest a system: ${SUGGEST}
+- Issues: ${REPO}/issues
+
+Powered by Selan: ${SELAN}
+`
+}
 
 export function systemMarkdown(s: System): string {
   const { ask, config } = installText(s)
@@ -28,6 +65,9 @@ ${s.description}
 - Site it reads: ${s.domain} (unofficial; not made or endorsed by ${s.domain})
 - Package: \`${s.package}\`${s.published ? ` (v${s.version})` : ' (not on npm yet)'}
 - Source: ${s.repo}
+- npm: ${npm(s.package)}
+- Issues: ${s.repo}/issues
+- In the registry: ${SITE}/mcp/${s.name}
 - Licence: ${s.licence ?? 'see repository'}${s.dataLicence ? `; data: ${s.dataLicence}` : ''}
 
 ## Tools
@@ -61,6 +101,8 @@ Code: [lietuva-mcp](${ORGS.mcp}) (the servers) and [lietuva-dev](${ORGS.dev}) (t
 
 - [llms.txt](${SITE}/llms.txt), [llms-full.txt](${SITE}/llms-full.txt), [AGENTS.md](${SITE}/AGENTS.md), [mcp.json](${SITE}/mcp.json)
 - Every page has a Markdown twin at its path plus \`.md\`.
+
+${links(systems)}
 `
 }
 
@@ -93,6 +135,8 @@ ${systems.map((s) => `- [${s.title}](${SITE}/mcp/${s.name}.md): ${s.description}
 - [llms-full.txt](${SITE}/llms-full.txt): every page as Markdown, in one file
 - [AGENTS.md](${SITE}/AGENTS.md): how an agent should use these servers, and how to add one
 - [sitemap.xml](${SITE}/sitemap.xml): every page, for crawlers
+
+${links(systems)}
 `
 }
 
@@ -124,6 +168,8 @@ Contributions are welcome. A repository appears on lietuva.dev at the next build
 - be published on npm.
 
 Suggest a system to cover in [${REPO.replace('https://', '')}/issues](${SUGGEST}), and see [CONTRIBUTING.md](${CONTRIBUTING}).
+
+${links(systems)}
 `
 }
 
