@@ -25,5 +25,6 @@ export interface Entry {
 export const ORG: string
 export const SCOPE: string
 export function parseTools(readme: string): Tool[]
+export function codeSpans(text: string): { code: boolean; text: string }[]
 export function installFor(name: string, pkg: string): Record<string, string>
 export function loadCatalog(opts?: { seedPath?: string; log?: (m: string) => void }): Promise<Entry[]>

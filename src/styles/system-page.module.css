@@ -91,6 +91,10 @@
   color: var(--dim);
   font-size: 15px;
 }
+.tools span code {
+  font-size: 0.9em;
+  color: inherit;
+}
 .note {
   margin: 28px 0 0;
   font-size: 14px;

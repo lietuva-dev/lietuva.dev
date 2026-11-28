@@ -14,6 +14,19 @@ export function parseTools(readme) {
   return tools
 }
 
+/** A tool description as runs of text and `code`, so a page shows code as code and never a bare backtick. */
+export function codeSpans(text) {
+  const spans = []
+  let rest = text
+  for (let m = rest.match(/`([^`]+)`/); m; m = rest.match(/`([^`]+)`/)) {
+    if (m.index > 0) spans.push({ code: false, text: rest.slice(0, m.index) })
+    spans.push({ code: true, text: m[1] })
+    rest = rest.slice(m.index + m[0].length)
+  }
+  if (rest) spans.push({ code: false, text: rest })
+  return spans
+}
+
 /** Install snippets per client, generated from the package name. */
 export function installFor(name, pkg) {
   const json = (extra = {}) =>

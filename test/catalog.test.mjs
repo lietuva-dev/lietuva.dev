@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { installFor, parseTools, toEntry } from '#tools/catalog.mjs'
+import { codeSpans, installFor, parseTools, toEntry } from '#tools/catalog.mjs'
 
 const README = `# x\n\n| Tool | What it answers |\n| --- | --- |\n| \`jar_search\` | Legal entities by name. |\n| \`jar_company\` | One entity by its code. |\n\nnpx -y @lietuva-mcp/jar\n`
 const repo = { archived: false, private: false, topics: ['mcp-server'], html_url: 'https://github.com/lietuva-mcp/jar' }
@@ -41,4 +41,18 @@ test('install snippets match the server READMEs for Claude Code and Desktop', ()
   assert.deepEqual(JSON.parse(i['Claude Desktop']), {
     mcpServers: { jar: { command: 'npx', args: ['-y', '@lietuva-mcp/jar'] } },
   })
+})
+
+test('codeSpans splits a tool description into text and `code`', () => {
+  assert.deepEqual(codeSpans('by its number (`3863/0009:0327`), or `issued_since`.'), [
+    { code: false, text: 'by its number (' },
+    { code: true, text: '3863/0009:0327' },
+    { code: false, text: '), or ' },
+    { code: true, text: 'issued_since' },
+    { code: false, text: '.' },
+  ])
+})
+
+test('codeSpans leaves an unpaired backtick as text', () => {
+  assert.deepEqual(codeSpans('a ` alone'), [{ code: false, text: 'a ` alone' }])
 })
