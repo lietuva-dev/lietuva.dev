@@ -1,6 +1,6 @@
 // The Markdown and text that agents read: llms.txt, AGENTS.md, and a Markdown twin of every page.
 import { installText, type System } from '#lib/catalog.ts'
-import { CONTRIBUTING, DESCRIPTION, MISSION, ORGS, REPO, SELAN, SITE, SUGGEST } from '#lib/site.ts'
+import { CONTRIBUTING, DESCRIPTION, EMAIL, MISSION, ORGS, REPO, SELAN, SITE, SUGGEST } from '#lib/site.ts'
 
 const cell = (s: string) => s.replace(/\|/g, '\\|')
 const npm = (pkg: string) => `https://www.npmjs.com/package/${pkg}`
@@ -36,6 +36,7 @@ Contribute:
 - How to contribute: ${CONTRIBUTING}
 - Suggest a system: ${SUGGEST}
 - Issues: ${REPO}/issues
+- E-mail: ${EMAIL}
 
 Powered by Selan: ${SELAN}
 `
@@ -94,7 +95,7 @@ ${systems.map((s) => `- [${s.title}](${SITE}/mcp/${s.name}.md): ${s.summary} (${
 ## Contribute
 
 Contributions are welcome. [Suggest a system](${SUGGEST}) or read [how to contribute](${CONTRIBUTING}).
-Code: [lietuva-mcp](${ORGS.mcp}) (the servers) and [lietuva-dev](${ORGS.dev}) (this site).
+Code: [lietuva-mcp](${ORGS.mcp}) (the servers) and [lietuva-dev](${ORGS.dev}) (this site). Write to [${EMAIL}](mailto:${EMAIL}).
 
 ## For agents
 

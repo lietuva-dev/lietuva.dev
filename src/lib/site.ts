@@ -12,3 +12,4 @@ export const REPO = 'https://github.com/lietuva-dev/lietuva.dev'
 export const CONTRIBUTING = `${REPO}/blob/main/CONTRIBUTING.md`
 export const SUGGEST = `${REPO}/issues/new?template=suggest-a-system.yml`
 export const SELAN = 'https://selan.ai'
+export const EMAIL = 'labas@lietuva.dev'
