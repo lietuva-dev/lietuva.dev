@@ -3,7 +3,7 @@ import styles from '#components/Header.module.css'
 import GitHub from '#components/icons/GitHub.astro'
 import { ORGS } from '#lib/site.ts'
 ---
-<header class={styles.header}>
+<header class={styles.header} data-header>
   <div class={styles.bar}>
     <a class={styles.brand} href="/" aria-label="lietuva.dev home">
       <img src="/favicon.svg" alt="" width="30" height="30" />
@@ -15,3 +15,11 @@ import { ORGS } from '#lib/site.ts'
     </nav>
   </div>
 </header>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')
+  if (header) {
+    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+  }
+</script>

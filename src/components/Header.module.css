@@ -2,10 +2,13 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  max-width: calc(var(--page) + 40px);
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 16px 20px 12px;
+  padding: 16px var(--gutter) 12px;
   background: linear-gradient(var(--bg-tint) 75%, rgb(239 246 241 / 0));
+  transition:
+    max-width 0.35s ease,
+    padding 0.35s ease;
 }
 .bar {
   display: flex;
@@ -17,6 +20,7 @@
   border-radius: 999px;
   box-shadow: var(--shadow-float);
   backdrop-filter: blur(10px);
+  transition: height 0.35s ease;
 }
 .brand {
   display: flex;
@@ -56,9 +60,19 @@
   background: var(--well);
 }
 
+/* Scrolled past the top: the bar tucks into a smaller pill, like selan.ai's header. */
+.header[data-scrolled] {
+  max-width: min(var(--page), 720px);
+  padding-top: 10px;
+  background: none;
+}
+.header[data-scrolled] .bar {
+  height: 56px;
+}
+
 @media (max-width: 560px) {
   .header {
-    padding: 12px 12px 10px;
+    padding: 12px var(--gutter) 10px;
   }
   .bar {
     height: 60px;

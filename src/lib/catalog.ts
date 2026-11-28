@@ -6,17 +6,17 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { type Entry, loadCatalog } from '#tools/catalog.mjs'
 
-export type System = Entry & { icon: string | null }
+export type System = Entry & { icon: string }
 
 // The build runs from the repository root; import.meta.url points into the build output instead.
 const root = pathToFileURL(`${process.cwd()}/`)
 let cached: Promise<System[]> | undefined
 
-function iconFor(domain: string): string | null {
+function iconFor(domain: string): string {
   for (const ext of ['svg', 'png', 'jpg']) {
     if (existsSync(new URL(`public/img/mcp/${domain}.${ext}`, root))) return `/img/mcp/${domain}.${ext}`
   }
-  return null
+  throw new Error(`No icon for ${domain}: add public/img/mcp/${domain}.svg, .png or .jpg`)
 }
 
 /** Reviewed servers by other people (data/community.json), shaped like our own. */
