@@ -81,7 +81,6 @@
   background: var(--well);
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .header,
   .header::before {
