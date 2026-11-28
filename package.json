@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.mjs\"",
     "qa": "node tools/qa.mjs",
     "deploy:worker": "npm run build && npx -y wrangler@4 deploy",
     "lint": "biome check",

@@ -15,8 +15,10 @@ system, what an AI should be able to do with it, and how it can be read. That is
 
 ## Build a server
 
-Each server is a small stdio MCP server in TypeScript with no runtime dependencies. Start from an existing one, such
-as [jar](https://github.com/lietuva-mcp/jar), and keep to what they share:
+Each server is a small stdio MCP server in TypeScript with no runtime dependencies. With Claude Code, the
+[build-mcp-server skill](https://github.com/lietuva-mcp/skills) builds one from its template
+(`claude plugin marketplace add lietuva-mcp/skills`); by hand, start from an existing one, such as
+[jar](https://github.com/lietuva-mcp/jar). Either way, keep to what they share:
 
 - **Read only what anyone can.** Open data, public APIs, or what an anonymous visitor sees. Never log in, never
   bypass a limit, and say who you are in the `User-Agent`.

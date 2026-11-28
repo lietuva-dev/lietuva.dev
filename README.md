@@ -37,6 +37,5 @@ Cross-directory imports use `#` paths (`#components/Header.astro`, `#lib/site.ts
 
 ## Hosting
 
-GitHub Pages from the `gh-pages` branch, with `CNAME` and `.nojekyll` from `public/`. The workflow in
-`docs/ci/pages.yml` builds daily and on `repository_dispatch: mcp-updated`; it moves to `.github/workflows/` once a
-token with the `workflow` scope can push it.
+GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to main, daily, and on
+`repository_dispatch: mcp-updated`, with `CNAME` and `.nojekyll` from `public/`.
