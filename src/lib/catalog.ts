@@ -19,14 +19,27 @@ function iconFor(domain: string): string | null {
   return null
 }
 
+/** Reviewed servers by other people (data/community.json), shaped like our own. */
+async function community(): Promise<Entry[]> {
+  const file = JSON.parse(await readFile(new URL('data/community.json', root), 'utf8'))
+  return file.servers.map((s: Omit<Entry, 'package' | 'version' | 'published' | 'install'>) => ({
+    ...s,
+    package: '',
+    version: null,
+    published: true,
+    install: {},
+  }))
+}
+
 async function load(): Promise<System[]> {
   const fixture = process.env.CATALOG
   const entries: Entry[] = fixture
     ? JSON.parse(await readFile(fixture, 'utf8'))
     : await loadCatalog({ seedPath: new URL('data/seed.json', root).pathname })
   if (!entries.length) throw new Error('catalog is empty: refusing to build a registry with no systems')
+  entries.push(...(await community()))
   // Public registries lead: they are the mission. Then the rest, by title.
-  const rank = (e: Entry) => (e.tags.includes('registry') ? 0 : 1)
+  const rank = (e: Entry) => (e.author ? 2 : e.tags.includes('registry') ? 0 : 1)
   return entries
     .map((e) => ({ ...e, icon: iconFor(e.domain) }))
     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
@@ -38,7 +51,20 @@ export function getSystems(): Promise<System[]> {
 }
 
 /** What a person pastes to their AI, and what goes in an MCP client's config file. */
-export function installText(s: Pick<System, 'name' | 'package'>) {
+export function installText(s: Pick<System, 'name' | 'package' | 'remote'>) {
+  if (s.remote) {
+    return {
+      ask: `Add the remote MCP server ${s.remote} to my MCP config as "${s.name}"`,
+      config: `{
+  "mcpServers": {
+    "${s.name}": {
+      "type": "http",
+      "url": "${s.remote}"
+    }
+  }
+}`,
+    }
+  }
   return {
     ask: `Install the ${s.name} MCP server from lietuva.dev: npx -y ${s.package}`,
     config: `{

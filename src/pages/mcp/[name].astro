@@ -35,7 +35,8 @@ const { system } = Astro.props
         {system.tools.map((t) => <li><code>{t.name}</code><span>{t.description}</span></li>)}
       </ul>
       <p class={styles.note}>
-        Unofficial: not made or endorsed by {system.domain}.{system.dataLicence && <> Data: {system.dataLicence}.</>}
+        {system.author ? <>Made by {system.author}, listed after a review by lietuva.dev.</> : <>Unofficial: not made or endorsed by {system.domain}.</>}
+        {system.dataLicence && <> Data: {system.dataLicence}.</>}
       </p>
     </article>
   </main>

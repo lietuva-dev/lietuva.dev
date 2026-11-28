@@ -58,6 +58,11 @@
   margin: 16px 0 0;
   font-size: 14px;
 }
+.by {
+  display: block;
+  margin-top: 4px;
+  color: var(--faint);
+}
 .source a {
   color: var(--green);
   font-weight: 500;

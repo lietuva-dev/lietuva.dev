@@ -18,6 +18,9 @@ export interface Entry {
   repo: string
   tools: Tool[]
   install: Record<string, string>
+  /** Set for servers by other people: who made it, and its remote MCP URL when it runs as a service. */
+  author?: string
+  remote?: string
 }
 export const ORG: string
 export const SCOPE: string

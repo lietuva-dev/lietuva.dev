@@ -1,0 +1,32 @@
+{
+  "_comment": "Servers by other people that lietuva.dev lists after a review: they work, read public or open data, have an open licence and are maintained. Reviewed 2026-11-28.",
+  "servers": [
+    {
+      "name": "lt-law",
+      "author": "marrgss",
+      "domain": "atviri-teises-aktai.lt",
+      "title": "Atviri teisės aktai",
+      "kind": "Lithuanian law, article by article",
+      "summary": "Find and read any article of Lithuanian codes and laws, with whether it is in force today.",
+      "description": "Lithuanian codes, laws and Government-approved rules, one article at a time, each marked whether its text is in force today, with a link to e-tar.lt. Also legal definitions, cross-references, upcoming changes and Seimas votes. An unofficial mirror built from TAR open data.",
+      "remote": "https://atviri-teises-aktai.lt/mcp",
+      "repo": "https://github.com/marrgss/lt-law",
+      "licence": "MIT",
+      "dataLicence": "TAR open data, CC BY 4.0",
+      "tags": ["law", "community"],
+      "tools": [
+        { "name": "search_law", "description": "Find articles of Lithuanian codes, laws and rules by a reference (\"DK 52\", \"CK 6.228\") or by words." },
+        { "name": "get_article", "description": "The text of one article as published by the Seimas Chancellery, with its status today." },
+        { "name": "get_articles", "description": "Up to 20 articles in one call." },
+        { "name": "find_definition", "description": "Where a term is legally defined, in every act on the site." },
+        { "name": "related", "description": "The articles an article cites, and the articles and decisions that cite it." },
+        { "name": "list_acts", "description": "The acts on the site, searchable by name." },
+        { "name": "get_act_contents", "description": "The articles of one act in order, with their status." },
+        { "name": "upcoming_changes", "description": "Articles whose text or status changes in the next days." },
+        { "name": "search_votes", "description": "Seimas votes by draft number, law or words." },
+        { "name": "get_vote", "description": "One Seimas vote with every MP's choice." },
+        { "name": "mp_votes", "description": "How one MP voted." }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ Servers:
 ${systems
   .map(
     (s) =>
-      `- ${s.title} (\`${s.name}\`): page ${SITE}/mcp/${s.name}, Markdown ${SITE}/mcp/${s.name}.md, source ${s.repo}, npm ${npm(s.package)}, issues ${s.repo}/issues`
+      `- ${s.title} (\`${s.name}\`): page ${SITE}/mcp/${s.name}, Markdown ${SITE}/mcp/${s.name}.md, source ${s.repo}, ${s.remote ? `remote ${s.remote}, by ${s.author}` : `npm ${npm(s.package)}`}, issues ${s.repo}/issues`
   )
   .join('\n')}
 
@@ -62,10 +62,9 @@ ${config}
 ${s.description}
 
 - What it is: ${s.kind}
-- Site it reads: ${s.domain} (unofficial; not made or endorsed by ${s.domain})
-- Package: \`${s.package}\`${s.published ? ` (v${s.version})` : ' (not on npm yet)'}
+${s.remote ? `- Runs at: ${s.domain}` : `- Site it reads: ${s.domain} (unofficial; not made or endorsed by ${s.domain})`}
+${s.remote ? `- Remote MCP server: ${s.remote}\n- Made by: ${s.author} (community; listed after a review)` : `- Package: \`${s.package}\`${s.published ? ` (v${s.version})` : ' (not on npm yet)'}\n- npm: ${npm(s.package)}`}
 - Source: ${s.repo}
-- npm: ${npm(s.package)}
 - Issues: ${s.repo}/issues
 - In the registry: ${SITE}/mcp/${s.name}
 - Licence: ${s.licence ?? 'see repository'}${s.dataLicence ? `; data: ${s.dataLicence}` : ''}
@@ -90,7 +89,7 @@ Powered by [Selan](https://selan.ai). Every server is unofficial and not affilia
 
 ## The registry
 
-${systems.map((s) => `- [${s.title}](${SITE}/mcp/${s.name}.md): ${s.summary} (\`npx -y ${s.package}\`)`).join('\n')}
+${systems.map((s) => `- [${s.title}](${SITE}/mcp/${s.name}.md): ${s.summary} (${s.remote ? `remote: ${s.remote}, by ${s.author}` : `\`npx -y ${s.package}\``})`).join('\n')}
 
 ## Contribute
 
