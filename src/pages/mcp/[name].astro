@@ -1,0 +1,48 @@
+---
+// A system's own page: what an AI can do with it, its tools, and how to install it.
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
+import InstallPanel from '#components/InstallPanel.astro'
+import Base from '#layouts/Base.astro'
+import { getSystems, type System } from '#lib/catalog.ts'
+import styles from '#styles/system-page.module.css'
+
+export async function getStaticPaths() {
+  return (await getSystems()).map((system) => ({ params: { name: system.name }, props: { system } }))
+}
+interface Props {
+  system: System
+}
+const { system } = Astro.props
+---
+<Base path={`/mcp/${system.name}`} title={`${system.title}, readable by AI · lietuva.dev`} description={system.summary}>
+  <Header />
+  <main id="main" class={styles.page}>
+    <a class={styles.back} href="/#registry">The registry</a>
+    <article class={styles.panel}>
+      <div class={styles.head}>
+        <span class={styles.icon}>{system.icon && <img src={system.icon} alt="" width="32" height="32" />}</span>
+        <div>
+          <h1 class={styles.title}>{system.title}</h1>
+          <p class={styles.kind}>{system.kind}</p>
+        </div>
+      </div>
+      <p class={styles.description}>{system.description}</p>
+      <h2 class={styles.h2}>Install</h2>
+      <InstallPanel system={system} />
+      <h2 class={styles.h2}>What your AI can do with it</h2>
+      <ul class={styles.tools}>
+        {system.tools.map((t) => <li><code>{t.name}</code><span>{t.description}</span></li>)}
+      </ul>
+      <p class={styles.note}>
+        Unofficial: not made or endorsed by {system.domain}.{system.dataLicence && <> Data: {system.dataLicence}.</>}
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { wireCopy } from '#scripts/install.ts'
+  wireCopy()
+</script>

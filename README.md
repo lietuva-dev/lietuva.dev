@@ -1,15 +1,42 @@
 # lietuva.dev
 
-Modernizing Lithuania. Every portal and registry, open to AI.
+Lithuanian systems, readable by AI. We're connecting the country's portals and registries into one modern
+registry, so the state, businesses and people can modernize faster.
 
-The site for [lietuva-mcp](https://github.com/lietuva-mcp): open-source MCP servers for Lithuanian systems. Supported by [Selan](https://selan.ai).
+The site lists the open-source MCP servers in [lietuva-mcp](https://github.com/lietuva-mcp). Powered by
+[Selan](https://selan.ai). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- `npm run build`: reads the catalog from the `lietuva-mcp` org (GitHub API + npm) and writes `dist/`.
-- `npm test`: catalog parser and Worker tests.
-- `npm run dev`: local preview with the Cloudflare Worker (Markdown negotiation, `Link` headers).
-- `npm run qa -- <url>`: screenshots at 1440/1024/768/390 in both themes, control-size and overflow checks.
+## Develop
 
-Hosting today: GitHub Pages (`.github/workflows/pages.yml`, daily and on `repository_dispatch: mcp-updated`).
-Planned: Cloudflare Workers (`wrangler.jsonc`, `src/worker.js`) for `Accept: text/markdown` and `Link` headers.
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run lint      # Biome: format, lint, complexity and file-size limits
+npm run check     # TypeScript
+npm test          # catalog parser and Worker
+npm run build     # static site in dist/; reads the registry from the lietuva-mcp org (GitHub API + npm)
+npm run preview   # serve dist/ at http://localhost:4321
+npm run qa        # Chrome at 1440/1024/768/390: overflow, console errors, tap targets, the install dialog
+```
 
-Design: `docs/superpowers/specs/2026-11-27-lietuva-dev-design.md`, mockup `docs/design/mockup-home.html`.
+`CATALOG=fixture.json npm run build` builds from a saved catalog instead of the network.
+
+## Layout
+
+- `src/components/`: one Astro component per file, each with its own `.module.css`.
+- `src/scripts/map/`: the hero's 3D map of Lithuania (geometry, drawing, the loop and events).
+- `src/lib/`: site facts, the registry loader, and the agent files' Markdown.
+- `src/pages/`: the home page, one page per system, and the agent files: `llms.txt`, `llms-full.txt`,
+  `AGENTS.md`, `mcp.json`, a `.md` twin of every page, `sitemap.xml`, `robots.txt`.
+- `tools/catalog.mjs`: reads the lietuva-mcp org; `data/seed.json` fills in until each server has its own
+  `lietuva` field.
+- `worker/`: a Cloudflare Worker for `Accept: text/markdown` and `Link` headers, for when the site moves to
+  Workers.
+
+Cross-directory imports use `#` paths (`#components/Header.astro`, `#lib/site.ts`), declared in `package.json`.
+
+## Hosting
+
+GitHub Pages from the `gh-pages` branch, with `CNAME` and `.nojekyll` from `public/`. The workflow in
+`docs/ci/pages.yml` builds daily and on `repository_dispatch: mcp-updated`; it moves to `.github/workflows/` once a
+token with the `workflow` scope can push it.

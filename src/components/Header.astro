@@ -1,0 +1,17 @@
+---
+import styles from '#components/Header.module.css'
+import GitHub from '#components/icons/GitHub.astro'
+import { ORGS } from '#lib/site.ts'
+---
+<header class={styles.header}>
+  <div class={styles.bar}>
+    <a class={styles.brand} href="/" aria-label="lietuva.dev home">
+      <img src="/favicon.svg" alt="" width="30" height="30" />
+      <span>lietuva<span class={styles.tld}>.dev</span></span>
+    </a>
+    <nav class={styles.nav} aria-label="GitHub">
+      <a class={styles.link} href={ORGS.mcp} aria-label="lietuva-mcp on GitHub"><GitHub /><span><span class={styles.long}>lietuva-</span>mcp</span></a>
+      <a class={styles.link} href={ORGS.dev} aria-label="lietuva-dev on GitHub"><GitHub /><span><span class={styles.long}>lietuva-</span>dev</span></a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,31 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px 64px;
+}
+.powered {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  color: var(--faint);
+}
+.selan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.selan img {
+  border-radius: 6px;
+}
+/* Selan's own blue: this is their mark, not ours. */
+.tld {
+  color: #0b6cff;
+}

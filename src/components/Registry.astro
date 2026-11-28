@@ -1,0 +1,27 @@
+---
+import Contribute from '#components/Contribute.astro'
+import InstallDialog from '#components/InstallDialog.astro'
+import styles from '#components/Registry.module.css'
+import SystemCard from '#components/SystemCard.astro'
+import { getSystems } from '#lib/catalog.ts'
+
+const systems = await getSystems()
+---
+<section class={styles.registry} id="registry" aria-labelledby="registry-title">
+  <div class={styles.panel}>
+    <h2 class={styles.title} id="registry-title">The registry</h2>
+    <p class={styles.sub}>
+      Lithuanian portals and registries an AI can use today. It grows with every system someone connects.
+    </p>
+    <div class={styles.grid}>
+      {systems.map((system) => <SystemCard system={system} />)}
+    </div>
+    <Contribute />
+  </div>
+  {systems.map((system) => <InstallDialog system={system} />)}
+</section>
+
+<script>
+  import { wireInstall } from '#scripts/install.ts'
+  wireInstall()
+</script>

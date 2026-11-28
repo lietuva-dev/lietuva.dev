@@ -1,0 +1,34 @@
+---
+import styles from '#components/InstallPanel.module.css'
+// How to add one system to your AI: a sentence to paste into it, or the config block for an MCP client.
+import { installText, type System } from '#lib/catalog.ts'
+
+interface Props {
+  system: System
+}
+const { system } = Astro.props
+const { ask, config } = installText(system)
+---
+<div class={styles.panel}>
+  {
+    system.published ? (
+      <>
+        <p class={styles.label}>Ask your AI to install it</p>
+        <div class:list={[styles.code, styles.ask]}>
+          <pre>{ask}</pre>
+          <button class={styles.copy} type="button" data-copy={ask}>Copy</button>
+        </div>
+        <p class={styles.label}>Or add it to your MCP config</p>
+        <div class={styles.code}>
+          <pre>{config}</pre>
+          <button class={styles.copy} type="button" data-copy={config}>Copy</button>
+        </div>
+      </>
+    ) : (
+      <p class={styles.soon}>
+        Not on npm yet, so it can't be installed with one command. Watch it on GitHub for the first release.
+      </p>
+    )
+  }
+  <p class={styles.source}><a href={system.repo}>Source on GitHub</a></p>
+</div>

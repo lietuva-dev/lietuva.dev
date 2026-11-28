@@ -1,0 +1,30 @@
+name: Suggest a system
+description: A Lithuanian portal or registry an AI should be able to read.
+title: "System: "
+labels: ["system suggestion"]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: Which system?
+      description: Its name and address, for example "Sodra, sodra.lt".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What should an AI be able to do with it?
+      description: A question or two you'd ask your AI, for example "When did this company start paying social insurance?"
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: How can it be read?
+      description: Open data, a public API, or pages an anonymous visitor can see. Leave blank if you don't know.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I'd like to build this server myself.

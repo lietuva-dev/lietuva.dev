@@ -12,13 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
       - run: npm test
-      - run: node tools/build.mjs
+      - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STRICT: ${{ github.event_name == 'push' && '1' || '0' }}
-      - run: touch dist/.nojekyll && echo lietuva.dev > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

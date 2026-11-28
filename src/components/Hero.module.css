@@ -1,0 +1,66 @@
+.hero {
+  position: relative;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  min-height: clamp(420px, calc(62vh - 88px), 640px);
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: 6vh 0 8vh;
+  will-change: transform;
+}
+.title {
+  margin: 0 0 22px;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.line {
+  white-space: nowrap;
+  display: block;
+}
+.mark {
+  white-space: nowrap;
+  padding: 0 0.04em;
+  background: linear-gradient(transparent 62%, var(--amber-mark) 62% 92%, transparent 92%);
+}
+.lead {
+  margin: 0 0 28px;
+  max-width: 520px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--dim);
+}
+/* The map bleeds past its column, under the header and the registry panel. */
+.stage {
+  position: relative;
+  align-self: stretch;
+  margin: -96px calc(var(--gutter) * -1) -40px -40px;
+}
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .copy {
+    padding: 4vh 0 0;
+  }
+  .stage {
+    height: min(78vw, 440px);
+    margin: -24px calc(var(--gutter) * -1) -64px;
+  }
+}

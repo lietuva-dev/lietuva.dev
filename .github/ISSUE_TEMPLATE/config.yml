@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A bug in one server
+    url: https://github.com/lietuva-mcp
+    about: Open it in that server's own repository in the lietuva-mcp organization.

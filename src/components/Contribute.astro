@@ -1,0 +1,18 @@
+---
+import styles from '#components/Contribute.module.css'
+import GitHub from '#components/icons/GitHub.astro'
+import { CONTRIBUTING, SUGGEST } from '#lib/site.ts'
+---
+<div class={styles.contribute}>
+  <div>
+    <h3 class={styles.title}>Contributions are welcome</h3>
+    <p class={styles.text}>
+      Know a Lithuanian portal or registry an AI should be able to read? Suggest it, or build it with us. Everything
+      here is open source.
+    </p>
+  </div>
+  <div class={styles.links}>
+    <a class={styles.primary} href={SUGGEST}>Suggest a system</a>
+    <a class={styles.secondary} href={CONTRIBUTING}><GitHub />How to contribute</a>
+  </div>
+</div>

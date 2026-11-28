@@ -1,0 +1,36 @@
+.registry {
+  position: relative;
+  z-index: 1;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 8vh;
+}
+.panel {
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+}
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.sub {
+  margin: 0 0 32px;
+  max-width: 620px;
+  font-size: 17px;
+  color: var(--dim);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

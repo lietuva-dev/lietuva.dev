@@ -1,0 +1,21 @@
+---
+import styles from '#components/SystemCard.module.css'
+import type { System } from '#lib/catalog.ts'
+
+interface Props {
+  system: System
+}
+const { system } = Astro.props
+---
+<a class={styles.card} href={`/mcp/${system.name}`} data-install={system.name}>
+  <span class={styles.head}>
+    <span class={styles.icon}>
+      {system.icon ? <img src={system.icon} alt="" width="26" height="26" loading="lazy" /> : system.title.slice(0, 2)}
+    </span>
+    <span>
+      <span class={styles.title}>{system.title}</span>
+      <span class={styles.kind}>{system.kind}</span>
+    </span>
+  </span>
+  <span class={styles.summary}>{system.summary}</span>
+</a>

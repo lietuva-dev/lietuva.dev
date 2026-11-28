@@ -1,0 +1,26 @@
+---
+import styles from '#components/Hero.module.css'
+import WorksWith from '#components/WorksWith.astro'
+---
+<section class={styles.hero} aria-labelledby="hero-title">
+  <div class={styles.copy} data-hero-copy>
+    <h1 id="hero-title" class={styles.title}>
+      <span class={styles.line}>Lithuanian systems,</span>
+      <span class={styles.mark}>readable by AI</span>.
+    </h1>
+    <p class={styles.lead}>
+      We're connecting the country's portals and registries into one modern registry, so the state, businesses and
+      people can modernize faster.
+    </p>
+    <WorksWith />
+  </div>
+  <div class={styles.stage}>
+    <canvas class={styles.map} data-map aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<script>
+  import { startMap } from '#scripts/map/index.ts'
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-map]');
+  if (canvas) startMap(canvas, document.querySelector<HTMLElement>('[data-hero-copy]'));
+</script>
