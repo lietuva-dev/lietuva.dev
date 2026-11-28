@@ -1,0 +1,217 @@
+{
+  "name": "lietuva.dev",
+  "description": "We're connecting Lithuania's portals and registries into one modern registry, so the state, businesses and people can modernize faster.",
+  "servers": [
+    {
+      "name": "jar",
+      "package": "@lietuva-mcp/jar",
+      "version": "0.1.0",
+      "published": true,
+      "domain": "registrucentras.lt",
+      "description": "Register of Legal Entities: find a company by name or code, read its record and latest financial statements, and see whether it is late filing them.",
+      "title": "Registrų centras",
+      "kind": "Juridinių asmenų registras",
+      "summary": "Find a company by name or code, read its record and latest financial statements.",
+      "tags": [
+        "open data",
+        "registry"
+      ],
+      "licence": "MIT",
+      "dataLicence": "Registrų centras open data, CC BY 4.0",
+      "repo": "https://github.com/lietuva-mcp/jar",
+      "tools": [
+        {
+          "name": "jar_search",
+          "description": "Legal entities (companies, partnerships, associations, public bodies) by a part of their name, in any case, or by their code: up to 20, each with its code, name, legal form, legal status and registration date. Entities that left the register only when asked for."
+        },
+        {
+          "name": "jar_company",
+          "description": "One entity by its code: name, legal form, legal status and since when, registration and deregistration dates, registered office address, authorised capital, whether it is late filing its financial statements, and its last 3 years' balance sheet and profit and loss statement as last filed."
+        }
+      ],
+      "install": {
+        "Claude Code": "claude mcp add jar -- npx -y @lietuva-mcp/jar",
+        "Claude Desktop": "{\n  \"mcpServers\": {\n    \"jar\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/jar\"\n      ]\n    }\n  }\n}",
+        "Cursor": "// ~/.cursor/mcp.json\n{\n  \"mcpServers\": {\n    \"jar\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/jar\"\n      ]\n    }\n  }\n}",
+        "Codex": "codex mcp add jar -- npx -y @lietuva-mcp/jar",
+        "Other": "npx -y @lietuva-mcp/jar   # a stdio MCP server"
+      },
+      "page": "https://lietuva.dev/mcp/jar",
+      "markdown": "https://lietuva.dev/mcp/jar.md"
+    },
+    {
+      "name": "autoplius",
+      "package": "@lietuva-mcp/autoplius",
+      "version": "0.1.1",
+      "published": true,
+      "domain": "autoplius.lt",
+      "description": "Search used cars on Autoplius.lt by price, year and mileage, and read a listing: specs, VIN as given, description.",
+      "title": "Autoplius.lt",
+      "kind": "Used cars",
+      "summary": "Search used cars by price, year and mileage, and read a listing.",
+      "tags": [
+        "listings",
+        "cars"
+      ],
+      "licence": "MIT",
+      "dataLicence": null,
+      "repo": "https://github.com/lietuva-mcp/autoplius",
+      "tools": [
+        {
+          "name": "autoplius_search",
+          "description": "Used cars for sale on Autoplius.lt: up to 20 from the search's first page, each with its summary in Lithuanian (make and model, first registration, body, fuel, gearbox, engine and power, mileage, then the town), its asking price, whether the seller marked it reserved, and its page. Filters by price in euros, year of first registration and mileage, and orders by relevance, newest or price."
+        },
+        {
+          "name": "autoplius_item",
+          "description": "One car's listing, by its link: title, asking price, town, whether it is reserved, every parameter the listing gives in Lithuanian (first registration, mileage, engine, fuel, gearbox, VIN as given, and the rest) and the seller's description."
+        }
+      ],
+      "install": {
+        "Claude Code": "claude mcp add autoplius -- npx -y @lietuva-mcp/autoplius",
+        "Claude Desktop": "{\n  \"mcpServers\": {\n    \"autoplius\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/autoplius\"\n      ]\n    }\n  }\n}",
+        "Cursor": "// ~/.cursor/mcp.json\n{\n  \"mcpServers\": {\n    \"autoplius\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/autoplius\"\n      ]\n    }\n  }\n}",
+        "Codex": "codex mcp add autoplius -- npx -y @lietuva-mcp/autoplius",
+        "Other": "npx -y @lietuva-mcp/autoplius   # a stdio MCP server"
+      },
+      "page": "https://lietuva.dev/mcp/autoplius",
+      "markdown": "https://lietuva.dev/mcp/autoplius.md"
+    },
+    {
+      "name": "senukai",
+      "package": "@lietuva-mcp/senukai",
+      "version": "0.1.0",
+      "published": true,
+      "domain": "senukai.lt",
+      "description": "Search Senukai.lt products: regular and loyalty price, key specs, product link.",
+      "title": "Senukai.lt",
+      "kind": "Home and building store",
+      "summary": "Search products with regular and loyalty price and key specs.",
+      "tags": [
+        "e-commerce"
+      ],
+      "licence": "MIT",
+      "dataLicence": null,
+      "repo": "https://github.com/lietuva-mcp/senukai",
+      "tools": [
+        {
+          "name": "senukai_search",
+          "description": "Products on Senukai.lt: up to 20 from the first page of its search, in the site's own order, each with its id and product code, its name, the regular price (`Įprasta kaina`) as shown and as an amount, the loyalty price (`Lojalumo kaina`) where the tile shows one, the tile's key specs, and the product's page."
+        }
+      ],
+      "install": {
+        "Claude Code": "claude mcp add senukai -- npx -y @lietuva-mcp/senukai",
+        "Claude Desktop": "{\n  \"mcpServers\": {\n    \"senukai\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/senukai\"\n      ]\n    }\n  }\n}",
+        "Cursor": "// ~/.cursor/mcp.json\n{\n  \"mcpServers\": {\n    \"senukai\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/senukai\"\n      ]\n    }\n  }\n}",
+        "Codex": "codex mcp add senukai -- npx -y @lietuva-mcp/senukai",
+        "Other": "npx -y @lietuva-mcp/senukai   # a stdio MCP server"
+      },
+      "page": "https://lietuva.dev/mcp/senukai",
+      "markdown": "https://lietuva.dev/mcp/senukai.md"
+    },
+    {
+      "name": "vinted",
+      "package": "@lietuva-mcp/vinted",
+      "version": "0.1.1",
+      "published": true,
+      "domain": "vinted.lt",
+      "description": "Search Vinted in any of 25 countries and read a listing: price, condition, brand, and whether it is still available.",
+      "title": "Vinted",
+      "kind": "Second-hand marketplace",
+      "summary": "Search Vinted in 25 countries and read a listing, with whether it is still available.",
+      "tags": [
+        "listings"
+      ],
+      "licence": "MIT",
+      "dataLicence": null,
+      "repo": "https://github.com/lietuva-mcp/vinted",
+      "tools": [
+        {
+          "name": "vinted_search",
+          "description": "Listings on one country's Vinted site (25 of them, `lt` to `uk`): up to 20 from the catalogue's first page, each with its summary in the site's language, its asking price and its page. Filters by price, in the site's currency, and orders by relevance, newest or price."
+        },
+        {
+          "name": "vinted_item",
+          "description": "One listing, by its link: title, the seller's description, brand, asking price and currency, availability (`InStock`, or `OutOfStock` once sold or reserved) and condition."
+        }
+      ],
+      "install": {
+        "Claude Code": "claude mcp add vinted -- npx -y @lietuva-mcp/vinted",
+        "Claude Desktop": "{\n  \"mcpServers\": {\n    \"vinted\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/vinted\"\n      ]\n    }\n  }\n}",
+        "Cursor": "// ~/.cursor/mcp.json\n{\n  \"mcpServers\": {\n    \"vinted\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@lietuva-mcp/vinted\"\n      ]\n    }\n  }\n}",
+        "Codex": "codex mcp add vinted -- npx -y @lietuva-mcp/vinted",
+        "Other": "npx -y @lietuva-mcp/vinted   # a stdio MCP server"
+      },
+      "page": "https://lietuva.dev/mcp/vinted",
+      "markdown": "https://lietuva.dev/mcp/vinted.md"
+    },
+    {
+      "name": "lt-law",
+      "author": "marrgss",
+      "domain": "atviri-teises-aktai.lt",
+      "title": "Atviri teisės aktai",
+      "kind": "Lithuanian law, article by article",
+      "summary": "Find and read any article of Lithuanian codes and laws, with whether it is in force today.",
+      "description": "Lithuanian codes, laws and Government-approved rules, one article at a time, each marked whether its text is in force today, with a link to e-tar.lt. Also legal definitions, cross-references, upcoming changes and Seimas votes. An unofficial mirror built from TAR open data.",
+      "remote": "https://atviri-teises-aktai.lt/mcp",
+      "repo": "https://github.com/marrgss/lt-law",
+      "licence": "MIT",
+      "dataLicence": "TAR open data, CC BY 4.0",
+      "tags": [
+        "law",
+        "community"
+      ],
+      "tools": [
+        {
+          "name": "search_law",
+          "description": "Find articles of Lithuanian codes, laws and rules by a reference (\"DK 52\", \"CK 6.228\") or by words."
+        },
+        {
+          "name": "get_article",
+          "description": "The text of one article as published by the Seimas Chancellery, with its status today."
+        },
+        {
+          "name": "get_articles",
+          "description": "Up to 20 articles in one call."
+        },
+        {
+          "name": "find_definition",
+          "description": "Where a term is legally defined, in every act on the site."
+        },
+        {
+          "name": "related",
+          "description": "The articles an article cites, and the articles and decisions that cite it."
+        },
+        {
+          "name": "list_acts",
+          "description": "The acts on the site, searchable by name."
+        },
+        {
+          "name": "get_act_contents",
+          "description": "The articles of one act in order, with their status."
+        },
+        {
+          "name": "upcoming_changes",
+          "description": "Articles whose text or status changes in the next days."
+        },
+        {
+          "name": "search_votes",
+          "description": "Seimas votes by draft number, law or words."
+        },
+        {
+          "name": "get_vote",
+          "description": "One Seimas vote with every MP's choice."
+        },
+        {
+          "name": "mp_votes",
+          "description": "How one MP voted."
+        }
+      ],
+      "package": "",
+      "version": null,
+      "published": true,
+      "install": {},
+      "page": "https://lietuva.dev/mcp/lt-law",
+      "markdown": "https://lietuva.dev/mcp/lt-law.md"
+    }
+  ]
+}

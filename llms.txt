@@ -1,0 +1,63 @@
+# lietuva.dev
+
+> Lithuanian systems, readable by AI: a registry of open-source MCP servers that let Claude, ChatGPT or any agent use Lithuanian portals and registries. Powered by Selan (https://selan.ai).
+
+Every server is stdio, zero-dependency, run with `npx` on the user's machine, and politely rate-limited. They are unofficial and not affiliated with the sites they read.
+
+Every path below is on `https://lietuva.dev`.
+
+## Route families
+
+- Home: `/`. The mission and the registry.
+- Systems: `/mcp/<name>`. One page per system: what an AI can do with it, its tools, how to install it.
+
+## Markdown twins
+
+Every page has a Markdown twin at its path plus `.md` (`https://lietuva.dev/mcp/jar.md`; the homepage's is `https://lietuva.dev/index.md`).
+
+## The registry
+
+- [Registrų centras](https://lietuva.dev/mcp/jar.md): Register of Legal Entities: find a company by name or code, read its record and latest financial statements, and see whether it is late filing them.
+- [Autoplius.lt](https://lietuva.dev/mcp/autoplius.md): Search used cars on Autoplius.lt by price, year and mileage, and read a listing: specs, VIN as given, description.
+- [Senukai.lt](https://lietuva.dev/mcp/senukai.md): Search Senukai.lt products: regular and loyalty price, key specs, product link.
+- [Vinted](https://lietuva.dev/mcp/vinted.md): Search Vinted in any of 25 countries and read a listing: price, condition, brand, and whether it is still available.
+- [Atviri teisės aktai](https://lietuva.dev/mcp/lt-law.md): Lithuanian codes, laws and Government-approved rules, one article at a time, each marked whether its text is in force today, with a link to e-tar.lt. Also legal definitions, cross-references, upcoming changes and Seimas votes. An unofficial mirror built from TAR open data.
+
+## Indexes
+
+- [mcp.json](https://lietuva.dev/mcp.json): the registry for machines: name, package, domain, tools, install, repository
+- [llms-full.txt](https://lietuva.dev/llms-full.txt): every page as Markdown, in one file
+- [AGENTS.md](https://lietuva.dev/AGENTS.md): how an agent should use these servers, and how to add one
+- [sitemap.xml](https://lietuva.dev/sitemap.xml): every page, for crawlers
+
+## Links
+
+Site and agent files:
+- Home: https://lietuva.dev
+- Home as Markdown: https://lietuva.dev/index.md
+- llms.txt: https://lietuva.dev/llms.txt
+- llms-full.txt: https://lietuva.dev/llms-full.txt
+- AGENTS.md: https://lietuva.dev/AGENTS.md
+- mcp.json: https://lietuva.dev/mcp.json
+- sitemap.xml: https://lietuva.dev/sitemap.xml
+
+Code:
+- lietuva-mcp, the MCP servers: https://github.com/lietuva-mcp
+- lietuva-dev, this site: https://github.com/lietuva-dev
+- This site's repository: https://github.com/lietuva-dev/lietuva.dev
+- npm scope: https://www.npmjs.com/org/lietuva-mcp
+
+Servers:
+- Registrų centras (`jar`): page https://lietuva.dev/mcp/jar, Markdown https://lietuva.dev/mcp/jar.md, source https://github.com/lietuva-mcp/jar, npm https://www.npmjs.com/package/@lietuva-mcp/jar, issues https://github.com/lietuva-mcp/jar/issues
+- Autoplius.lt (`autoplius`): page https://lietuva.dev/mcp/autoplius, Markdown https://lietuva.dev/mcp/autoplius.md, source https://github.com/lietuva-mcp/autoplius, npm https://www.npmjs.com/package/@lietuva-mcp/autoplius, issues https://github.com/lietuva-mcp/autoplius/issues
+- Senukai.lt (`senukai`): page https://lietuva.dev/mcp/senukai, Markdown https://lietuva.dev/mcp/senukai.md, source https://github.com/lietuva-mcp/senukai, npm https://www.npmjs.com/package/@lietuva-mcp/senukai, issues https://github.com/lietuva-mcp/senukai/issues
+- Vinted (`vinted`): page https://lietuva.dev/mcp/vinted, Markdown https://lietuva.dev/mcp/vinted.md, source https://github.com/lietuva-mcp/vinted, npm https://www.npmjs.com/package/@lietuva-mcp/vinted, issues https://github.com/lietuva-mcp/vinted/issues
+- Atviri teisės aktai (`lt-law`): page https://lietuva.dev/mcp/lt-law, Markdown https://lietuva.dev/mcp/lt-law.md, source https://github.com/marrgss/lt-law, remote https://atviri-teises-aktai.lt/mcp, by marrgss, issues https://github.com/marrgss/lt-law/issues
+
+Contribute:
+- How to contribute: https://github.com/lietuva-dev/lietuva.dev/blob/main/CONTRIBUTING.md
+- Suggest a system: https://github.com/lietuva-dev/lietuva.dev/issues/new?template=suggest-a-system.yml
+- Issues: https://github.com/lietuva-dev/lietuva.dev/issues
+
+Powered by Selan: https://selan.ai
+

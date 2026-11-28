@@ -1,0 +1,1 @@
+import{t as e}from"./install.BzBPt7NP.js";e();
