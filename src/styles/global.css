@@ -27,7 +27,8 @@
   --radius-m: 16px;
   --radius-l: 24px;
   --page: 1240px;
-  --gutter: clamp(16px, 4vw, 48px);
+  /* At least 24px: room for the header pill's 16px padding outside the content column on phones. */
+  --gutter: clamp(24px, 4vw, 48px);
 }
 
 *,
