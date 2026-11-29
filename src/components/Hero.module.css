@@ -14,9 +14,11 @@
   padding: 6vh 0 8vh;
   will-change: transform;
 }
+/* "Lithuanian systems," is about 9em wide and stays on one line: below 390px the smallest size
+   shrinks with the screen so the line still fits the content column. */
 .title {
   margin: 0 0 22px;
-  font-size: clamp(38px, 4.6vw, 64px);
+  font-size: clamp(min(38px, (100vw - 2 * var(--gutter)) / 9), 4.6vw, 64px);
   line-height: 1.16;
   letter-spacing: -0.035em;
   font-weight: 600;
