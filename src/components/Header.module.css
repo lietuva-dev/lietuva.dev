@@ -86,6 +86,11 @@
   color: var(--ink);
   background: var(--well);
 }
+/* The focus ring traces the link's own pill from inside, so it stays within the header's rounded end. */
+.link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .header,
