@@ -1,6 +1,143 @@
 {
-  "_comment": "Servers by other people that lietuva.dev lists after a review: they work, read public or open data, have an open licence and are maintained. Reviewed 2026-11-28.",
+  "_comment": "Servers by other people that lietuva.dev lists after a review: they work, read public or open data and are maintained. `official` marks one run by the state itself. Reviewed 2026-11-28 (lt-law) and 2026-12-06 (dataportal).",
   "servers": [
+    {
+      "name": "dataportal",
+      "author": "Valstybės duomenų agentūra",
+      "official": true,
+      "domain": "dataportal.gov.lt",
+      "title": "Lietuvos duomenų portalas",
+      "kind": "Open data and official statistics",
+      "summary": "Search the state's open data and official statistics and query their tables.",
+      "description": "The Lithuanian Data Portal's own MCP server, run by the State Data Agency: search datasets, classifications, data reuses and publishers, read a dataset's metadata and column schema, and query or export the tables behind it.",
+      "remote": "https://api.dataportal.gov.lt/mcp",
+      "repo": "",
+      "licence": null,
+      "dataLicence": "open data, licence per dataset",
+      "tags": [
+        "open data",
+        "statistics",
+        "official"
+      ],
+      "tools": [
+        {
+          "name": "list_collections",
+          "description": "List the available metadata collections."
+        },
+        {
+          "name": "search_metadata",
+          "description": "Search all metadata collections by text."
+        },
+        {
+          "name": "list_dataset_filters",
+          "description": "List the filters available to `POST /v1/datasets`."
+        },
+        {
+          "name": "list_dataset_filter_values",
+          "description": "List up to 1,000 observed values for a `checkbox`, `tree` or `keyword` filter."
+        },
+        {
+          "name": "search_datasets",
+          "description": "Search open data and official statistics."
+        },
+        {
+          "name": "get_dataset",
+          "description": "Retrieve one dataset’s metadata, including distributions and available access or download URLs."
+        },
+        {
+          "name": "get_dataset_distribution_schema",
+          "description": "Read the published column metadata for a dataset distribution."
+        },
+        {
+          "name": "list_dataset_distribution_column_enums",
+          "description": "List recorded values for one distribution column."
+        },
+        {
+          "name": "list_classification_filters",
+          "description": "List the filters available to `POST /v1/classifications`."
+        },
+        {
+          "name": "list_classification_filter_values",
+          "description": "List up to 1,000 observed values for a `checkbox`, `tree` or `keyword` filter."
+        },
+        {
+          "name": "search_classifications",
+          "description": "Search classification and code list metadata."
+        },
+        {
+          "name": "get_classification",
+          "description": "Retrieve one classification’s metadata, including distributions and available access or download URLs."
+        },
+        {
+          "name": "get_classification_distribution_schema",
+          "description": "Read the published column metadata for a classification distribution."
+        },
+        {
+          "name": "list_classification_distribution_column_enums",
+          "description": "List recorded values for one distribution column."
+        },
+        {
+          "name": "list_reuse_filters",
+          "description": "List the filters available to `POST /v1/reuses`."
+        },
+        {
+          "name": "list_reuse_filter_values",
+          "description": "List up to 1,000 observed values for a `checkbox`, `tree` or `keyword` filter."
+        },
+        {
+          "name": "search_reuses",
+          "description": "Search metadata for projects and products that use published data."
+        },
+        {
+          "name": "get_reuse",
+          "description": "Retrieve one data reuse case, including any distribution links to published resources."
+        },
+        {
+          "name": "list_organization_filters",
+          "description": "List the filters available to `POST /v1/organizations`."
+        },
+        {
+          "name": "list_organization_filter_values",
+          "description": "List up to 1,000 observed values for a `checkbox`, `tree` or `keyword` filter."
+        },
+        {
+          "name": "search_organizations",
+          "description": "Search metadata for data publishing organizations."
+        },
+        {
+          "name": "get_organization",
+          "description": "Retrieve one publishing organization’s metadata."
+        },
+        {
+          "name": "list_data_organizations",
+          "description": "List root storage organization IDs."
+        },
+        {
+          "name": "list_organization_tables",
+          "description": "List the tables in an organization’s data namespace in a single response."
+        },
+        {
+          "name": "list_organization_files",
+          "description": "List stored files in an organization’s data namespace in a single response."
+        },
+        {
+          "name": "get_table_schema",
+          "description": "Read the storage schema of a table."
+        },
+        {
+          "name": "query_table",
+          "description": "Return table rows as JSON."
+        },
+        {
+          "name": "download_organization_file",
+          "description": "Return an existing file in its stored format."
+        },
+        {
+          "name": "export_table",
+          "description": "Return selected table rows as a downloadable file."
+        }
+      ]
+    },
     {
       "name": "lt-law",
       "author": "marrgss",
@@ -13,19 +150,55 @@
       "repo": "https://github.com/marrgss/lt-law",
       "licence": "MIT",
       "dataLicence": "TAR open data, CC BY 4.0",
-      "tags": ["law", "community"],
+      "tags": [
+        "law",
+        "community"
+      ],
       "tools": [
-        { "name": "search_law", "description": "Find articles of Lithuanian codes, laws and rules by a reference (\"DK 52\", \"CK 6.228\") or by words." },
-        { "name": "get_article", "description": "The text of one article as published by the Seimas Chancellery, with its status today." },
-        { "name": "get_articles", "description": "Up to 20 articles in one call." },
-        { "name": "find_definition", "description": "Where a term is legally defined, in every act on the site." },
-        { "name": "related", "description": "The articles an article cites, and the articles and decisions that cite it." },
-        { "name": "list_acts", "description": "The acts on the site, searchable by name." },
-        { "name": "get_act_contents", "description": "The articles of one act in order, with their status." },
-        { "name": "upcoming_changes", "description": "Articles whose text or status changes in the next days." },
-        { "name": "search_votes", "description": "Seimas votes by draft number, law or words." },
-        { "name": "get_vote", "description": "One Seimas vote with every MP's choice." },
-        { "name": "mp_votes", "description": "How one MP voted." }
+        {
+          "name": "search_law",
+          "description": "Find articles of Lithuanian codes, laws and rules by a reference (\"DK 52\", \"CK 6.228\") or by words."
+        },
+        {
+          "name": "get_article",
+          "description": "The text of one article as published by the Seimas Chancellery, with its status today."
+        },
+        {
+          "name": "get_articles",
+          "description": "Up to 20 articles in one call."
+        },
+        {
+          "name": "find_definition",
+          "description": "Where a term is legally defined, in every act on the site."
+        },
+        {
+          "name": "related",
+          "description": "The articles an article cites, and the articles and decisions that cite it."
+        },
+        {
+          "name": "list_acts",
+          "description": "The acts on the site, searchable by name."
+        },
+        {
+          "name": "get_act_contents",
+          "description": "The articles of one act in order, with their status."
+        },
+        {
+          "name": "upcoming_changes",
+          "description": "Articles whose text or status changes in the next days."
+        },
+        {
+          "name": "search_votes",
+          "description": "Seimas votes by draft number, law or words."
+        },
+        {
+          "name": "get_vote",
+          "description": "One Seimas vote with every MP's choice."
+        },
+        {
+          "name": "mp_votes",
+          "description": "How one MP voted."
+        }
       ]
     }
   ]

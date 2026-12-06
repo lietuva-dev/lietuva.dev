@@ -39,7 +39,7 @@ async function load(): Promise<System[]> {
   if (!entries.length) throw new Error('catalog is empty: refusing to build a registry with no systems')
   entries.push(...(await community()))
   // Public registries lead: they are the mission. Then the rest, by title.
-  const rank = (e: Entry) => (e.author ? 2 : e.tags.includes('registry') ? 0 : 1)
+  const rank = (e: Entry) => (e.official ? 0 : e.author ? 2 : e.tags.includes('registry') ? 0 : 1)
   return entries
     .map((e) => ({ ...e, icon: iconFor(e.domain) }))
     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))

@@ -31,7 +31,7 @@ const { ask, config } = installText(system)
     )
   }
   <p class={styles.source}>
-    <a href={system.repo}>Source on GitHub</a>
-    {system.author && <span class={styles.by}>Made by {system.author}, listed after a review by lietuva.dev</span>}
+    {system.repo && <a href={system.repo}>Source on GitHub</a>}
+    {system.author && <span class={styles.by}>{system.official ? `Official server, run by ${system.author}` : `Made by ${system.author}, listed after a review by lietuva.dev`}</span>}
   </p>
 </div>

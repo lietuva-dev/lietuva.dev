@@ -16,7 +16,7 @@ const { system } = Astro.props
       <span class={styles.title}>{system.title}</span>
       <span class={styles.kind}>{system.kind}</span>
     </span>
-    {system.author && <span class={styles.community}>Community</span>}
+    {system.author && <span class={styles.community}>{system.official ? 'Official' : 'Community'}</span>}
   </span>
   <span class={styles.summary}>{system.summary}</span>
 </a>

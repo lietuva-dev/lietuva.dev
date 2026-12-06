@@ -21,6 +21,8 @@ export interface Entry {
   /** Set for servers by other people: who made it, and its remote MCP URL when it runs as a service. */
   author?: string
   remote?: string
+  /** Run by the state itself (author is the agency); repo is '' when its source is not public. */
+  official?: boolean
 }
 export const ORG: string
 export const SCOPE: string

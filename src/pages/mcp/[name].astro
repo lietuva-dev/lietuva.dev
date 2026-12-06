@@ -36,7 +36,7 @@ const { system } = Astro.props
         {system.tools.map((t) => <li><code>{t.name}</code><span>{codeSpans(t.description).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</span></li>)}
       </ul>
       <p class={styles.note}>
-        {system.author ? <>Made by {system.author}, listed after a review by lietuva.dev.</> : <>Unofficial: not made or endorsed by {system.domain}.</>}
+        {system.official ? <>Official server, run by {system.author}.</> : system.author ? <>Made by {system.author}, listed after a review by lietuva.dev.</> : <>Unofficial: not made or endorsed by {system.domain}.</>}
         {system.dataLicence && <> Data: {system.dataLicence}.</>}
       </p>
     </article>
