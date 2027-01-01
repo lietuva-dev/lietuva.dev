@@ -4,7 +4,8 @@ import InstallDialog from '#components/InstallDialog.astro'
 import styles from '#components/Registry.module.css'
 import SystemRow from '#components/SystemRow.astro'
 import { getSystems } from '#lib/catalog.ts'
-import { type Lang, localSystem, UI } from '#lib/i18n.ts'
+import { GUIDE } from '#lib/company-check.ts'
+import { type Lang, localPath, localSystem, UI } from '#lib/i18n.ts'
 import { byTopic } from '#lib/topics.ts'
 
 interface Props {
@@ -16,9 +17,12 @@ const systems = (await getSystems()).map((s) => localSystem(s, lang))
 <section class={styles.registry} id="registry" aria-labelledby="registry-title">
   <div class={styles.panel}>
     <h2 class={styles.title} id="registry-title">{UI[lang].askTitle}</h2>
-    {byTopic(systems, lang).map(({ title, rows }) => (
+    {byTopic(systems, lang).map(({ title, rows }, i) => (
       <div class={styles.topic}>
-        <h3 class={styles.topicTitle}>{title}</h3>
+        <div class={styles.topicHead}>
+          <h3 class={styles.topicTitle}>{title}</h3>
+          {i === 0 && <a class={styles.guide} href={localPath(GUIDE, lang)}>{UI[lang].checkCompany}</a>}
+        </div>
         <ul class={styles.rows}>
           {rows.map((row) => <li><SystemRow {...row} lang={lang} /></li>)}
         </ul>

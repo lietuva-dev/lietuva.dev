@@ -13,7 +13,7 @@
     "test": "node --test \"test/**/*.test.mjs\"",
     "qa": "node tools/qa.mjs",
     "health": "node tools/health.mjs",
-    "deploy:worker": "npm run build && npx -y wrangler@4 deploy",
+    "deploy:worker": "ON_WORKERS=1 npm run build && npx -y wrangler@4 deploy",
     "lint": "biome check",
     "format": "biome check --write"
   },

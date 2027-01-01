@@ -1,4 +1,5 @@
 import { getSystems } from '#lib/catalog.ts'
+import { GUIDE } from '#lib/company-check.ts'
 import { localPath, ltText } from '#lib/i18n.ts'
 import { text } from '#lib/respond.ts'
 import { SITE } from '#lib/site.ts'
@@ -6,7 +7,7 @@ import { SITE } from '#lib/site.ts'
 // No lastmod: the site is rebuilt daily, and a date that changes when the page did not teaches crawlers to ignore it.
 export const GET = async () => {
   const names = (await getSystems()).map((s) => s.name)
-  const both = ['/', ...names.filter((n) => ltText(n)).map((n) => `/mcp/${n}`)]
+  const both = ['/', GUIDE, ...names.filter((n) => ltText(n)).map((n) => `/mcp/${n}`)]
   const english = names.filter((n) => !ltText(n)).map((n) => `/mcp/${n}`)
   const alternates = (path: string) =>
     (['en', 'lt'] as const)

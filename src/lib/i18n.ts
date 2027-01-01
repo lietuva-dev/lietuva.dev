@@ -36,6 +36,9 @@ export const UI = {
     copy: 'Copy',
     copied: 'Copied',
     press: 'Press ⌘C',
+    clients:
+      'Needs Node.js 22 or newer. Works with Claude Desktop, Claude Code, Codex, Cursor and the ChatGPT desktop app; not with ChatGPT in the browser.',
+    checkCompany: 'How to check a company',
     source: 'Source on GitHub',
     install: 'Install',
     questions: 'What you can ask',
@@ -70,6 +73,9 @@ export const UI = {
     copy: 'Kopijuoti',
     copied: 'Nukopijuota',
     press: 'Spausk ⌘C',
+    clients:
+      'Reikia Node.js 22 ar naujesnės. Veikia su Claude Desktop, Claude Code, Codex, Cursor ir ChatGPT programa kompiuteriui, bet ne su ChatGPT naršyklėje.',
+    checkCompany: 'Kaip patikrinti įmonę',
     source: 'Kodas GitHub',
     install: 'Kaip įsidiegti',
     questions: 'Ko gali paklausti',
@@ -84,10 +90,13 @@ export const UI = {
   },
 } as const
 
+/** Pages whose Lithuanian address is in Lithuanian words. */
+const LT_PATHS: Record<string, string> = { '/check-a-company': '/lt/imones-patikrinimas' }
+
 /** A path in a language: `/mcp/jar` is `/lt/mcp/jar` in Lithuanian. */
 export function localPath(path: string, lang: Lang): string {
   if (lang === 'en') return path
-  return path === '/' ? '/lt' : `/lt${path}`
+  return path === '/' ? '/lt' : (LT_PATHS[path] ?? `/lt${path}`)
 }
 
 const texts: Record<string, SystemText> = lt
@@ -106,7 +115,14 @@ export function localSystem(system: System, lang: Lang): System {
 /** A page's search title. Two systems share the name Registrų centras, so the English one says what it holds too. */
 export function pageTitle(system: System, lang: Lang): string {
   const text = lang === 'lt' ? ltText(system.name) : null
-  return text ? `${text.seo} · lietuva.dev` : `${system.title} MCP server: ${system.kind} · lietuva.dev`
+  const title = text ? text.seo : `${system.title} MCP server: ${system.kind}`
+  // Search results cut a title at about 60 characters: the site's name goes only where it fits.
+  return title.length <= 46 ? `${title} · lietuva.dev` : title
+}
+
+/** What a search result says under the title: one line on what the system answers, and that it is free. */
+export function metaDescription(system: System, lang: Lang): string {
+  return `${system.summary} ${lang === 'lt' ? 'Nemokama ir atvirojo kodo.' : 'Free and open source.'}`
 }
 
 /** Who made a server, in one sentence. */

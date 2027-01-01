@@ -1,0 +1,70 @@
+{
+  "en": {
+    "title": "Check a Lithuanian company with ChatGPT or Claude · lietuva.dev",
+    "description": "Ask your AI whether a Lithuanian company is active, owes tax or Sodra, how many people it employs and what it earns. Free, from public registers.",
+    "heading": "Check a Lithuanian company with your AI",
+    "lead": "Ask in your own words. Your AI reads three public registers and answers with the source of each fact.",
+    "questions": "What you can ask",
+    "asks": [
+      "Check company 123456789 before I sign a contract.",
+      "Does this supplier owe VMI or Sodra?",
+      "How have its revenue and profit changed over three years?",
+      "How many people does it employ, and for what pay?"
+    ],
+    "sources": "Where the answers come from",
+    "facts": {
+      "jar": "Legal status, address, capital, financial statements, and whether they are filed late.",
+      "vmi": "VAT code, current tax arrears, and the taxes paid each year.",
+      "sodra": "Number of insured employees, average pay, contributions and debt."
+    },
+    "install": "Set it up",
+    "ask": "Install the jar, vmi and sodra MCP servers from lietuva.dev: npx -y @lietuva-mcp/jar, npx -y @lietuva-mcp/vmi, npx -y @lietuva-mcp/sodra",
+    "faq": "Good to know",
+    "qa": [
+      [
+        "Is it free?",
+        "Yes. The servers are open source and run on your computer, with no account. Your AI app may have its own price."
+      ],
+      [
+        "Does it work in ChatGPT in the browser?",
+        "No. ChatGPT in the browser connects only to remote servers. Use the ChatGPT desktop app, Codex, Claude Desktop, Claude Code or Cursor."
+      ],
+      ["Does it show owners and directors?", "No. They are not in the open data."],
+      ["Is this a credit rating?", "No. It is what the registers say today. The decision is yours."]
+    ]
+  },
+  "lt": {
+    "title": "Įmonės patikrinimas su ChatGPT ar Claude · lietuva.dev",
+    "description": "Paklausk savo DI, ar įmonė veikia, ar skolinga VMI ir Sodrai, kiek žmonių dirba ir kiek uždirba. Nemokamai, iš viešų registrų.",
+    "heading": "Patikrink įmonę su savo DI",
+    "lead": "Klausk savais žodžiais. Tavo DI perskaito tris viešus registrus ir prie kiekvieno fakto nurodo šaltinį.",
+    "questions": "Ko gali paklausti",
+    "asks": [
+      "Patikrink įmonę 123456789 prieš man pasirašant sutartį.",
+      "Ar šis tiekėjas skolingas VMI ar Sodrai?",
+      "Kaip per trejus metus keitėsi jos pajamos ir pelnas?",
+      "Kiek žmonių joje dirba ir koks vidutinis atlyginimas?"
+    ],
+    "sources": "Iš kur atsakymai",
+    "facts": {
+      "jar": "Teisinis statusas, adresas, kapitalas, finansinės ataskaitos ir ar jos vėluoja.",
+      "vmi": "PVM kodas, dabartinė mokestinė nepriemoka ir kasmet sumokėti mokesčiai.",
+      "sodra": "Apdraustų darbuotojų skaičius, vidutinis atlyginimas, įmokos ir skola."
+    },
+    "install": "Kaip įsidiegti",
+    "ask": "Įdiek jar, vmi ir sodra MCP serverius iš lietuva.dev: npx -y @lietuva-mcp/jar, npx -y @lietuva-mcp/vmi, npx -y @lietuva-mcp/sodra",
+    "faq": "Verta žinoti",
+    "qa": [
+      [
+        "Ar tai nemokama?",
+        "Taip. Serveriai yra atvirojo kodo, veikia tavo kompiuteryje, paskyros nereikia. Pati DI programa gali turėti savo kainą."
+      ],
+      [
+        "Ar veikia su ChatGPT naršyklėje?",
+        "Ne. ChatGPT naršyklėje jungiasi tik prie nuotolinių serverių. Naudok ChatGPT programą kompiuteriui, Codex, Claude Desktop, Claude Code ar Cursor."
+      ],
+      ["Ar matysiu savininkus ir vadovus?", "Ne. Atviruose duomenyse jų nėra."],
+      ["Ar tai kredito reitingas?", "Ne. Tai, ką registrai rodo šiandien. Sprendimas lieka tau."]
+    ]
+  }
+}

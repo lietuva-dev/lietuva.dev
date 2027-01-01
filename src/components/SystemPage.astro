@@ -5,7 +5,7 @@ import Header from '#components/Header.astro'
 import InstallPanel from '#components/InstallPanel.astro'
 import Base from '#layouts/Base.astro'
 import type { System } from '#lib/catalog.ts'
-import { type Lang, localPath, localSystem, ltText, pageTitle, provenance, UI } from '#lib/i18n.ts'
+import { type Lang, localPath, localSystem, ltText, metaDescription, pageTitle, provenance, UI } from '#lib/i18n.ts'
 import { systemData } from '#lib/structured-data.ts'
 import { topicQuestion } from '#lib/topics.ts'
 import styles from '#styles/system-page.module.css'
@@ -23,7 +23,7 @@ const text = ltText(system.name)
 const asked = topicQuestion(system.name, lang)
 const questions = lang === 'lt' ? (text?.questions ?? []) : asked ? [asked] : []
 ---
-<Base path={path} lang={lang} translated={text !== null} title={pageTitle(system, lang)} description={system.description} data={systemData(system, lang)}>
+<Base path={path} lang={lang} translated={text !== null} title={pageTitle(system, lang)} description={metaDescription(system, lang)} data={systemData(system, lang)}>
   <Header lang={lang} path={text ? path : '/'} />
   <main id="main" class={styles.page}>
     <a class={styles.back} href={`${localPath('/', lang)}#registry`}>{t.registry}</a>

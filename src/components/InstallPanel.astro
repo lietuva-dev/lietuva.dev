@@ -35,6 +35,7 @@ const { ask, config } = installText(system, lang)
       </p>
     )
   }
+  {!system.remote && system.published && <p class={styles.clients}>{t.clients}</p>}
   <p class={styles.source}>
     {system.repo && <a href={system.repo}>{t.source}</a>}
     {system.author && <span class={styles.by}>{provenance(system, lang)}</span>}

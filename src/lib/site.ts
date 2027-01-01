@@ -13,5 +13,8 @@ export const SUGGEST = `${REPO}/issues/new?template=suggest-a-system.yml`
 export const SELAN = 'https://selan.ai'
 export const EMAIL = 'labas@lietuva.dev'
 
+/** Whether this build is served by worker/, which answers the search and /mcp; GitHub Pages cannot. */
+export const ON_WORKERS = process.env.ON_WORKERS === '1'
+
 /** Cloudflare Web Analytics: counts visits without cookies. The token is public, it is in every page. */
 export const ANALYTICS_TOKEN = '3f9d0113a22442bbb1a9e9cad0e6a2dc'
