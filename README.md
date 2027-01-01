@@ -35,8 +35,9 @@ npm run health    # asks every published server one real question
   answering and closes it when all of them answer again.
 - `tools/catalog.mjs`: reads the lietuva-mcp org; `data/seed.json` fills in until each server has its own
   `lietuva` field.
-- `worker/`: a Cloudflare Worker for `Accept: text/markdown` and `Link` headers, for when the site moves to
-  Workers.
+- `worker/`: the Cloudflare Worker in front of `dist/`: Markdown for `Accept: text/markdown`, `Link` headers,
+  `/.well-known/search`, and the registry as an MCP server at `POST /mcp`. GitHub Pages can do none of these.
+- `src/lib/discovery.ts`: the files under `/.well-known` that agents look for, and `src/agent-skills/` the skill.
 
 Cross-directory imports use `#` paths (`#components/Header.astro`, `#lib/site.ts`), declared in `package.json`.
 

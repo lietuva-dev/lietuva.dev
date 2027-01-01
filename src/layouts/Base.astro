@@ -52,6 +52,9 @@ const twin = path === '/' ? '/index.md' : `${path}.md`
     <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_US'} />
     <meta property="og:image" content={`${SITE}/icon-512.png`} />
     <meta name="twitter:card" content="summary" />
+    <meta name="agent:instructions" content="Use this search API to find a Lithuanian registry or portal an AI can read, with words in English or Lithuanian, instead of crawling individual pages. Results are returned in Markdown." />
+    <meta name="agent:endpoint" content={`${SITE}/.well-known/search?q={query}`} />
+    <meta name="agent:method" content="GET" />
     <meta name="theme-color" content="#eff6f1" />
     {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />}
     {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}></script>}
@@ -59,5 +62,8 @@ const twin = path === '/' ? '/index.md' : `${path}.md`
   <body>
     <a class="skip" href="#main">{UI[lang].skip}</a>
     <slot />
+    <script>
+      import '#scripts/webmcp.ts'
+    </script>
   </body>
 </html>
