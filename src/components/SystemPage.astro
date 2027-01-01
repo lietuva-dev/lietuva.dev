@@ -7,6 +7,7 @@ import Base from '#layouts/Base.astro'
 import type { System } from '#lib/catalog.ts'
 import { type Lang, localPath, localSystem, ltText, pageTitle, provenance, UI } from '#lib/i18n.ts'
 import { systemData } from '#lib/structured-data.ts'
+import { topicQuestion } from '#lib/topics.ts'
 import styles from '#styles/system-page.module.css'
 import { codeSpans } from '#tools/catalog.mjs'
 
@@ -19,7 +20,8 @@ const system = localSystem(Astro.props.system, lang)
 const t = UI[lang]
 const path = `/mcp/${system.name}`
 const text = ltText(system.name)
-const questions = lang === 'lt' ? (text?.questions ?? []) : []
+const asked = topicQuestion(system.name, lang)
+const questions = lang === 'lt' ? (text?.questions ?? []) : asked ? [asked] : []
 ---
 <Base path={path} lang={lang} translated={text !== null} title={pageTitle(system, lang)} description={system.description} data={systemData(system, lang)}>
   <Header lang={lang} path={text ? path : '/'} />
@@ -37,17 +39,19 @@ const questions = lang === 'lt' ? (text?.questions ?? []) : []
       {questions.length > 0 && (
         <>
           <h2 class={styles.h2}>{t.questions}</h2>
-          <ul class={styles.tools}>
-            {questions.map((q) => <li><span>„{q}“</span></li>)}
+          <ul class={styles.questions}>
+            {questions.map((q) => <li>{q}</li>)}
           </ul>
         </>
       )}
       <h2 class={styles.h2}>{t.install}</h2>
       <InstallPanel system={system} lang={lang} />
-      <h2 class={styles.h2}>{t.tools}</h2>
+      <details class={styles.toolbox} open={lang === 'en'}>
+      <summary><h2>{t.tools}</h2></summary>
       <ul class={styles.tools} lang="en">
         {system.tools.map((tool) => <li><code>{tool.name}</code><span>{codeSpans(tool.description).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</span></li>)}
       </ul>
+      </details>
       <p class={styles.note}>
         {provenance(system, lang)}
         {system.dataLicence && <> {t.data}: {system.dataLicence}.</>}

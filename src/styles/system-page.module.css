@@ -69,19 +69,40 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.tools {
+.questions {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  font-size: clamp(18px, 2vw, 20px);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.toolbox {
+  margin-top: 32px;
+}
+.toolbox summary {
+  width: fit-content;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.toolbox h2 {
+  display: inline;
+  font-size: 17px;
+  font-weight: 600;
+}
+.tools {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
 }
 .tools li {
   display: grid;
   gap: 4px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--well);
 }
 .tools code {
   font: 13.5px var(--mono);

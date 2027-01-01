@@ -2,9 +2,10 @@
 import Contribute from '#components/Contribute.astro'
 import InstallDialog from '#components/InstallDialog.astro'
 import styles from '#components/Registry.module.css'
-import SystemCard from '#components/SystemCard.astro'
+import SystemRow from '#components/SystemRow.astro'
 import { getSystems } from '#lib/catalog.ts'
 import { type Lang, localSystem, UI } from '#lib/i18n.ts'
+import { byTopic } from '#lib/topics.ts'
 
 interface Props {
   lang: Lang
@@ -14,13 +15,15 @@ const systems = (await getSystems()).map((s) => localSystem(s, lang))
 ---
 <section class={styles.registry} id="registry" aria-labelledby="registry-title">
   <div class={styles.panel}>
-    <h2 class={styles.title} id="registry-title">{UI[lang].registry}</h2>
-    <p class={styles.sub}>
-      {UI[lang].registrySub}
-    </p>
-    <div class={styles.grid}>
-      {systems.map((system) => <SystemCard system={system} lang={lang} />)}
-    </div>
+    <h2 class={styles.title} id="registry-title">{UI[lang].askTitle}</h2>
+    {byTopic(systems, lang).map(({ title, rows }) => (
+      <div class={styles.topic}>
+        <h3 class={styles.topicTitle}>{title}</h3>
+        <ul class={styles.rows}>
+          {rows.map((row) => <li><SystemRow {...row} lang={lang} /></li>)}
+        </ul>
+      </div>
+    ))}
     <Contribute lang={lang} />
   </div>
   {systems.map((system) => <InstallDialog system={system} lang={lang} />)}

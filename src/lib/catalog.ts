@@ -51,10 +51,13 @@ export function getSystems(): Promise<System[]> {
 }
 
 /** What a person pastes to their AI, and what goes in an MCP client's config file. */
-export function installText(s: Pick<System, 'name' | 'package' | 'remote'>) {
+export function installText(s: Pick<System, 'name' | 'package' | 'remote'>, lang: 'en' | 'lt' = 'en') {
+  const lt = lang === 'lt'
   if (s.remote) {
     return {
-      ask: `Add the remote MCP server ${s.remote} to my MCP config as "${s.name}"`,
+      ask: lt
+        ? `Pridėk nuotolinį MCP serverį ${s.remote} prie mano MCP nustatymų pavadinimu „${s.name}“`
+        : `Add the remote MCP server ${s.remote} to my MCP config as "${s.name}"`,
       config: `{
   "mcpServers": {
     "${s.name}": {
@@ -66,7 +69,9 @@ export function installText(s: Pick<System, 'name' | 'package' | 'remote'>) {
     }
   }
   return {
-    ask: `Install the ${s.name} MCP server from lietuva.dev: npx -y ${s.package}`,
+    ask: lt
+      ? `Įdiek ${s.name} MCP serverį iš lietuva.dev: npx -y ${s.package}`
+      : `Install the ${s.name} MCP server from lietuva.dev: npx -y ${s.package}`,
     config: `{
   "mcpServers": {
     "${s.name}": {

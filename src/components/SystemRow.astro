@@ -1,0 +1,23 @@
+---
+// One system in the registry: a question it answers, then whose data answers it.
+import styles from '#components/SystemRow.module.css'
+import { type Lang, localPath, ltText, UI } from '#lib/i18n.ts'
+import type { Row } from '#lib/topics.ts'
+
+interface Props extends Row {
+  lang: Lang
+}
+const { system, question, lang } = Astro.props
+const path = `/mcp/${system.name}`
+const href = ltText(system.name) ? localPath(path, lang) : path
+---
+<a class={styles.row} href={href} data-install={system.name}>
+  <span class={styles.question}>{question ?? system.summary}</span>
+  <span class={styles.source}>
+    <img class={styles.icon} src={system.icon} alt="" width="28" height="28" loading="lazy" />
+    <span>
+      <span class={styles.name}>{system.title}{system.official && <span class={styles.official}>{UI[lang].official}</span>}</span>
+      <span class={styles.kind}>{system.kind}</span>
+    </span>
+  </span>
+</a>
