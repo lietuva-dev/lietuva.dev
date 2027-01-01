@@ -24,7 +24,7 @@
   color: var(--ink);
 }
 .ask {
-  background: #fffbeb;
+  background: var(--green-soft);
 }
 .ask pre {
   font: 15px / 1.55 var(--font);
@@ -71,10 +71,29 @@
   text-decoration: underline;
 }
 
+.more {
+  margin-top: 8px;
+}
+.more summary {
+  width: fit-content;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+}
+.more summary:hover {
+  color: var(--ink);
+}
+
 @media (max-width: 560px) {
   .code pre {
-    padding: 56px 16px 16px;
+    padding: 16px 16px 8px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+  .copy {
+    position: static;
+    margin: 0 12px 12px;
   }
 }

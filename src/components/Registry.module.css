@@ -5,32 +5,47 @@
   margin: 0 auto;
   padding: 0 var(--gutter) 8vh;
 }
+/* The rows' hover reaches --row-pad past their text, so text and headings share one left edge. */
 .panel {
-  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  --row-pad: 16px;
+  padding: clamp(28px, 4.4vw, 56px) clamp(24px, 4.4vw, 56px);
   border-radius: var(--radius-l);
   background: var(--surface);
   box-shadow: var(--shadow-panel);
 }
 .title {
-  margin: 0 0 8px;
-  font-size: clamp(30px, 3.4vw, 40px);
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
-.sub {
-  margin: 0 0 32px;
-  max-width: 620px;
-  font-size: 17px;
-  color: var(--dim);
-}
-.grid {
+.topic {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 0 40px;
+  margin-bottom: 40px;
+}
+.topicTitle {
+  margin: 0;
+  padding-top: 21px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--green);
+}
+.rows {
+  list-style: none;
+  margin: 0 calc(-1 * var(--row-pad));
+  padding: 0;
 }
 
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr;
+@media (max-width: 960px) {
+  .topic {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 32px;
+  }
+  .topicTitle {
+    padding: 0 0 6px;
   }
 }
