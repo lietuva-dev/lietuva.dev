@@ -121,3 +121,44 @@
   font-size: 14px;
   color: var(--faint);
 }
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.sources li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+}
+.sources img {
+  object-fit: contain;
+  border-radius: 6px;
+}
+.sources p {
+  margin: 0;
+  color: var(--dim);
+}
+.sources a {
+  display: block;
+  width: fit-content;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sources a:hover {
+  color: var(--green);
+}
+.faq {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+.faq dt {
+  font-weight: 600;
+}
+.faq dd {
+  margin: 2px 0 0;
+  color: var(--dim);
+}

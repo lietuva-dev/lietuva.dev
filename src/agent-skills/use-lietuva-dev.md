@@ -11,8 +11,8 @@ sees. Unless its page says it is official, a server is not made or endorsed by t
 
 ## Find the right one
 
-`GET https://lietuva.dev/.well-known/search?q=<words>` answers in Markdown, in English or Lithuanian. The whole registry
-is https://lietuva.dev/mcp.json.
+https://lietuva.dev/mcp.json is the whole registry, with each system described in English and Lithuanian.
+https://lietuva.dev/index.md is the same list to read.
 
 Common cases:
 

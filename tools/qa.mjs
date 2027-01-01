@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 
 const BASE = (process.argv[2] ?? 'http://localhost:4321').replace(/\/$/, '')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const PAGES = ['/', '/mcp/jar', '/lt', '/lt/mcp/jar']
+const PAGES = ['/', '/mcp/jar', '/lt', '/lt/mcp/jar', '/lt/imones-patikrinimas']
 const WIDTHS = [1440, 1024, 768, 390]
 const PORT = 9333
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

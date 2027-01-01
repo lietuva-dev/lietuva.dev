@@ -29,3 +29,13 @@ jobs:
     steps:
       - id: d
         uses: actions/deploy-pages@v4
+  # Bing and the engines that share its index (ChatGPT's search among them) hear of a change at once.
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS https://lietuva.dev/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6- |
+            jq -Rn '{host: "lietuva.dev", key: "7cd56116235bb27279b2f0eab16f67fa", urlList: [inputs]}' |
+            curl -fsS -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json' --data-binary @-

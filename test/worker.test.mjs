@@ -8,6 +8,7 @@ test('twinOf maps pages to their Markdown and leaves files alone', () => {
   assert.equal(twinOf('/mcp/jar/'), '/mcp/jar.md')
   assert.equal(twinOf('/lt'), '/index.md')
   assert.equal(twinOf('/lt/mcp/jar'), '/mcp/jar.md')
+  assert.equal(twinOf('/lt/imones-patikrinimas'), '/check-a-company.md')
   assert.equal(twinOf('/lt-law'), '/lt-law.md')
   assert.equal(twinOf('/.well-known/api-catalog'), null)
   assert.equal(twinOf('/llms.txt'), null)

@@ -1,0 +1,58 @@
+---
+// How to check a company with an AI: the questions, the registers behind them, and how to set it up.
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
+import panel from '#components/InstallPanel.module.css'
+import Base from '#layouts/Base.astro'
+import { getSystems } from '#lib/catalog.ts'
+import { GUIDE, guide, guideData, SOURCES } from '#lib/company-check.ts'
+import { type Lang, localPath, localSystem, UI } from '#lib/i18n.ts'
+import styles from '#styles/system-page.module.css'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = UI[lang]
+const g = guide(lang)
+const systems = (await getSystems()).map((s) => localSystem(s, lang))
+const sources = SOURCES.flatMap((name) => {
+  const system = systems.find((s) => s.name === name)
+  return system ? [{ system, fact: g.facts[name] }] : []
+})
+---
+<Base path={GUIDE} lang={lang} title={g.title} description={g.description} data={guideData(lang)}>
+  <Header lang={lang} path={GUIDE} />
+  <main id="main" class={styles.page}>
+    <a class={styles.back} href={`${localPath('/', lang)}#registry`}>{t.registry}</a>
+    <article class={styles.panel}>
+      <h1 class={styles.title}>{g.heading}</h1>
+      <p class={styles.description}>{g.lead}</p>
+      <h2 class={styles.h2}>{g.questions}</h2>
+      <ul class={styles.questions}>{g.asks.map((a) => <li>{a}</li>)}</ul>
+      <h2 class={styles.h2}>{g.sources}</h2>
+      <ul class={styles.sources}>
+        {sources.map(({ system, fact }) => (
+          <li>
+            <img src={system.icon} alt="" width="28" height="28" />
+            <p><a href={localPath(`/mcp/${system.name}`, lang)}>{system.title}</a> {fact}</p>
+          </li>
+        ))}
+      </ul>
+      <h2 class={styles.h2}>{g.install}</h2>
+      <p class={panel.label}>{t.ask}</p>
+      <div class:list={[panel.code, panel.ask]}>
+        <pre>{g.ask}</pre>
+        <button class={panel.copy} type="button" data-copy={g.ask} data-copied={t.copied} data-press={t.press}>{t.copy}</button>
+      </div>
+      <h2 class={styles.h2}>{g.faq}</h2>
+      <dl class={styles.faq}>{g.qa.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  import { wireCopy } from '#scripts/install.ts'
+  wireCopy()
+</script>

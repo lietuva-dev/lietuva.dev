@@ -2,13 +2,14 @@
 import type { APIRoute } from 'astro'
 import { aiCatalog, apiCatalog, serverCard, skill, skillsIndex } from '#lib/discovery.ts'
 import { text } from '#lib/respond.ts'
+import { ON_WORKERS } from '#lib/site.ts'
 
 const FILES: Record<string, { body: () => string | Promise<string>; type: string }> = {
   'agent-skills/index.json': { body: skillsIndex, type: 'application/json' },
   'agent-skills/use-lietuva-dev/SKILL.md': { body: skill, type: 'text/markdown' },
   'ai-catalog.json': { body: aiCatalog, type: 'application/ai-catalog+json' },
   'api-catalog': { body: apiCatalog, type: 'application/linkset+json' },
-  'mcp/server-card.json': { body: serverCard, type: 'application/mcp-server-card+json' },
+  ...(ON_WORKERS && { 'mcp/server-card.json': { body: serverCard, type: 'application/mcp-server-card+json' } }),
 }
 
 export const getStaticPaths = () =>

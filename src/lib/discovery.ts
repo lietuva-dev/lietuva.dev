@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { SITE } from '#lib/site.ts'
+import { ON_WORKERS, SITE } from '#lib/site.ts'
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 const SKILL = { name: 'use-lietuva-dev', path: '/.well-known/agent-skills/use-lietuva-dev/SKILL.md' }
@@ -40,23 +40,25 @@ export const serverCard = () =>
     remotes: [{ type: 'streamable-http', url: `${SITE}/mcp` }],
   })
 
+const MCP_ENTRY = {
+  identifier: 'urn:air:lietuva.dev:registry:mcp',
+  displayName: 'lietuva.dev registry',
+  type: 'application/mcp-server-card+json',
+  url: `${SITE}${CARD}`,
+  representativeQueries: [
+    'which MCP server reads the Lithuanian company register',
+    'patikrink įmonės skolas Sodrai ir VMI',
+    'find Lithuanian legal acts with an AI agent',
+  ],
+}
+
 /** The ARD manifest. */
 export const aiCatalog = () =>
   json({
     specVersion: '0.9',
     host: { displayName: 'lietuva.dev', identifier: 'did:web:lietuva.dev' },
     entries: [
-      {
-        identifier: 'urn:air:lietuva.dev:registry:mcp',
-        displayName: 'lietuva.dev registry',
-        type: 'application/mcp-server-card+json',
-        url: `${SITE}${CARD}`,
-        representativeQueries: [
-          'which MCP server reads the Lithuanian company register',
-          'patikrink įmonės skolas Sodrai ir VMI',
-          'find Lithuanian legal acts with an AI agent',
-        ],
-      },
+      ...(ON_WORKERS ? [MCP_ENTRY] : []),
       {
         identifier: `urn:air:lietuva.dev:${SKILL.name}:skill`,
         displayName: 'Use lietuva.dev',
@@ -70,15 +72,15 @@ export const aiCatalog = () =>
 /** The RFC 9727 API catalog: the site's search, its registry file and its MCP server. */
 export const apiCatalog = () => {
   const doc = [{ href: `${SITE}/AGENTS.md`, type: 'text/markdown' }]
+  const hosted = [
+    { anchor: `${SITE}/.well-known/search`, 'service-doc': doc },
+    {
+      anchor: `${SITE}/mcp`,
+      'service-desc': [{ href: `${SITE}${CARD}`, type: 'application/mcp-server-card+json' }],
+      'service-doc': doc,
+    },
+  ]
   return json({
-    linkset: [
-      { anchor: `${SITE}/.well-known/search`, 'service-doc': doc },
-      { anchor: `${SITE}/mcp.json`, 'service-doc': doc },
-      {
-        anchor: `${SITE}/mcp`,
-        'service-desc': [{ href: `${SITE}${CARD}`, type: 'application/mcp-server-card+json' }],
-        'service-doc': doc,
-      },
-    ],
+    linkset: [{ anchor: `${SITE}/mcp.json`, 'service-doc': doc }, ...(ON_WORKERS ? hosted : [])],
   })
 }

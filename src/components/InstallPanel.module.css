@@ -54,6 +54,11 @@
   background: var(--well);
   color: var(--dim);
 }
+.clients {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--dim);
+}
 .source {
   margin: 16px 0 0;
   font-size: 14px;

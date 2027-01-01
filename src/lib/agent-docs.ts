@@ -1,7 +1,7 @@
 // The Markdown and text that agents read: llms.txt, AGENTS.md, and a Markdown twin of every page.
 import { installText, type System } from '#lib/catalog.ts'
 import { ltText } from '#lib/i18n.ts'
-import { CONTRIBUTING, DESCRIPTION, EMAIL, MISSION, ORGS, REPO, SELAN, SITE, SUGGEST } from '#lib/site.ts'
+import { CONTRIBUTING, DESCRIPTION, EMAIL, MISSION, ON_WORKERS, ORGS, REPO, SELAN, SITE, SUGGEST } from '#lib/site.ts'
 
 const cell = (s: string) => s.replace(/\|/g, '\\|')
 const npm = (pkg: string) => `https://www.npmjs.com/package/${pkg}`
@@ -17,9 +17,8 @@ Site and agent files:
 - llms-full.txt: ${SITE}/llms-full.txt
 - AGENTS.md: ${SITE}/AGENTS.md
 - mcp.json: ${SITE}/mcp.json
-- Search, in Markdown: ${SITE}/.well-known/search?q=company+debts
-- The registry as an MCP server: ${SITE}/mcp
-- AI catalog: ${SITE}/.well-known/ai-catalog.json
+- How to check a Lithuanian company: ${SITE}/check-a-company.md
+${ON_WORKERS ? `- Search, in Markdown: ${SITE}/.well-known/search?q=company+debts\n- The registry as an MCP server: ${SITE}/mcp\n` : ''}- AI catalog: ${SITE}/.well-known/ai-catalog.json
 - sitemap.xml: ${SITE}/sitemap.xml
 
 Code:

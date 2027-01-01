@@ -9,7 +9,7 @@ import { find, resultsMarkdown, termsOf } from '#worker/search.js'
 /** The Markdown twin's path for a page path, or null when the path is a file. The Lithuanian pages share the English twins. */
 export function twinOf(pathname) {
   const p = pathname.replace(/\/$/, '').replace(/\.html$/, '')
-  const page = p.replace(/^\/lt(?=\/|$)/, '')
+  const page = p === '/lt/imones-patikrinimas' ? '/check-a-company' : p.replace(/^\/lt(?=\/|$)/, '')
   if (page === '' || page === '/index') return '/index.md'
   if (page.startsWith('/.well-known/') || /\.[a-z0-9]+$/i.test(page.split('/').pop())) return null
   return `${page}.md`
