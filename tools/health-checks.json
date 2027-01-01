@@ -1,12 +1,16 @@
 {
   "_comment": "One real question per server, asked daily by tools/health.mjs. `homeOnly` marks a site that turns cloud addresses away: a refusal there is expected from GitHub's runners and is not a failure.",
-  "jar": { "tool": "jar_company", "arguments": { "code": "123033512" } },
-  "vmi": { "tool": "vmi_company", "arguments": { "code": "123033512" } },
-  "sodra": { "tool": "sodra_employer", "arguments": { "code": "123033512" } },
-  "nt": { "tool": "nt_buildings_find", "arguments": { "municipality": "Vilniaus m. sav." } },
-  "regitra": { "tool": "regitra_vehicle_count", "arguments": { "make": "TESLA" } },
-  "statyba": { "tool": "statyba_building_condition", "arguments": { "address": "Gedimino pr. 9", "place": "Vilnius" } },
-  "etar": { "tool": "etar_search", "arguments": { "query": "darbo kodeksas" } },
+  "jar": { "tool": "jar_company", "arguments": { "code": "123033512" }, "homeOnly": true },
+  "vmi": { "tool": "vmi_company", "arguments": { "code": "123033512" }, "homeOnly": true },
+  "sodra": { "tool": "sodra_employer", "arguments": { "code": "123033512" }, "homeOnly": true },
+  "nt": { "tool": "nt_buildings_find", "arguments": { "municipality": "Vilniaus m. sav." }, "homeOnly": true },
+  "regitra": { "tool": "regitra_vehicle_count", "arguments": { "make": "TESLA" }, "homeOnly": true },
+  "statyba": {
+    "tool": "statyba_building_condition",
+    "arguments": { "address": "Gedimino pr. 9", "place": "Vilnius" },
+    "homeOnly": true
+  },
+  "etar": { "tool": "etar_search", "arguments": { "query": "darbo kodeksas" }, "homeOnly": true },
   "miskai": {
     "tool": "miskai_permits_near",
     "arguments": { "latitude": 54.9, "longitude": 24.5, "radius_km": 5 }

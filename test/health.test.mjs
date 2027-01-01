@@ -24,6 +24,12 @@ test('a refusal is expected only from a site known to turn clouds away', () => {
   assert.equal(verdict(check, answer), 'failed')
   assert.equal(verdict({ ...check, homeOnly: true }, { isError: true, text: 'timeout' }), 'failed')
 })
+test('a 500 from a site that turns clouds away is a refusal in the cloud, and a failure at home', () => {
+  const answer = { isError: true, text: 'the API failed with HTTP 500 twice in a row' }
+  assert.equal(verdict({ ...check, homeOnly: true }, answer, true), 'refused')
+  assert.equal(verdict({ ...check, homeOnly: true }, answer, false), 'failed')
+  assert.equal(verdict(check, answer, true), 'failed')
+})
 test('the report keeps a message inside its table cell', () => {
   const line = report([{ name: 'x', verdict: 'failed', seconds: '1.0', text: 'a | b\nc' }])
     .split('\n')

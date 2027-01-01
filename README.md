@@ -32,7 +32,8 @@ npm run health    # asks every published server one real question
 - `src/data/lt.json`: each system's Lithuanian text, for its page under `/lt`. A system without one is shown in
   English only, so add an entry when a server joins.
 - `tools/health.mjs`: run every morning by `.github/workflows/health.yml`, which opens an issue when a server stops
-  answering and closes it when all of them answer again.
+  answering and closes it when all of them answer again. Many sites, the state's open-data API among them, turn
+  GitHub's addresses away, so it sees only that those servers start; `npm run health` at home asks them for real.
 - `tools/catalog.mjs`: reads the lietuva-mcp org; `data/seed.json` fills in until each server has its own
   `lietuva` field.
 - `worker/`: the Cloudflare Worker in front of `dist/`: Markdown for `Accept: text/markdown`, `Link` headers,
