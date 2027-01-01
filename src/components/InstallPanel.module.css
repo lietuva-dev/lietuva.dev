@@ -18,7 +18,7 @@
 }
 .code pre {
   margin: 0;
-  padding: 16px 96px 16px 16px;
+  padding: 16px 116px 16px 16px;
   overflow-x: auto;
   font: 13.5px / 1.65 var(--mono);
   color: var(--ink);

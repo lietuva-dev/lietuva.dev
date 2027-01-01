@@ -4,11 +4,13 @@ import styles from '#components/InstallDialog.module.css'
 // the dialog instead (and #mcp/<name> opens it on load), so the page works without it too.
 import InstallPanel from '#components/InstallPanel.astro'
 import type { System } from '#lib/catalog.ts'
+import { type Lang, UI } from '#lib/i18n.ts'
 
 interface Props {
   system: System
+  lang: Lang
 }
-const { system } = Astro.props
+const { system, lang } = Astro.props
 ---
 <dialog class={styles.dialog} id={`install-${system.name}`} aria-labelledby={`install-${system.name}-title`}>
   <div class={styles.head}>
@@ -17,9 +19,9 @@ const { system } = Astro.props
       <h2 class={styles.title} id={`install-${system.name}-title`}>{system.title}</h2>
       <p class={styles.summary}>{system.summary}</p>
     </div>
-    <button class={styles.close} type="button" data-close aria-label="Close">
+    <button class={styles.close} type="button" data-close aria-label={UI[lang].close}>
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
     </button>
   </div>
-  <InstallPanel system={system} />
+  <InstallPanel system={system} lang={lang} />
 </dialog>

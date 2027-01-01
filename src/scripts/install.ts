@@ -21,14 +21,15 @@ function wireDialog(dialog: HTMLDialogElement) {
 }
 
 async function copy(button: HTMLButtonElement) {
+  const label = button.textContent
   try {
     await navigator.clipboard.writeText(button.dataset.copy ?? '')
-    button.textContent = 'Copied'
+    button.textContent = button.dataset.copied ?? 'Copied'
   } catch {
-    button.textContent = 'Press ⌘C'
+    button.textContent = button.dataset.press ?? 'Press ⌘C'
   }
   setTimeout(() => {
-    button.textContent = 'Copy'
+    button.textContent = label
   }, 1300)
 }
 

@@ -2,37 +2,62 @@
 import '@fontsource-variable/inter'
 import '@fontsource/jetbrains-mono/400.css'
 import '#styles/global.css'
-import { DESCRIPTION, SITE, TITLE } from '#lib/site.ts'
+import { type Lang, localPath, UI } from '#lib/i18n.ts'
+import { ANALYTICS_TOKEN, SITE } from '#lib/site.ts'
 
 interface Props {
   title?: string
   description?: string
-  /** The page's path, for its canonical URL and Markdown twin. */
+  /** The page's English path, for its canonical URL, its other language and its Markdown twin. */
   path: string
+  lang?: Lang
+  /** False for a page that exists in English only. */
+  translated?: boolean
+  /** schema.org JSON-LD. */
+  data?: object
 }
-const { title = TITLE, description = DESCRIPTION, path } = Astro.props
+const { path, lang = 'en', translated = true, data } = Astro.props
+const { title = UI[lang].title, description = UI[lang].description } = Astro.props
+const url = (l: Lang) => `${SITE}${localPath(path, l)}`
+const notFound = path === '/404'
 const twin = path === '/' ? '/index.md' : `${path}.md`
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={`${SITE}${path === '/' ? '' : path}`} />
-    <link rel="alternate" type="text/markdown" href={twin} />
+    {notFound ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" type="text/markdown" href={twin} />
+      </>
+    )}
+    {translated && !notFound && (
+      <>
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="lt" href={url('lt')} />
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-512.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={`${SITE}${path}`} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="lietuva.dev" />
+    <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_US'} />
     <meta property="og:image" content={`${SITE}/icon-512.png`} />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#eff6f1" />
+    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />}
+    {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}></script>}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{UI[lang].skip}</a>
     <slot />
   </body>
 </html>

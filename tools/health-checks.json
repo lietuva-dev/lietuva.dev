@@ -1,0 +1,21 @@
+{
+  "_comment": "One real question per server, asked daily by tools/health.mjs. `homeOnly` marks a site that turns cloud addresses away: a refusal there is expected from GitHub's runners and is not a failure.",
+  "jar": { "tool": "jar_company", "arguments": { "code": "123033512" } },
+  "vmi": { "tool": "vmi_company", "arguments": { "code": "123033512" } },
+  "sodra": { "tool": "sodra_employer", "arguments": { "code": "123033512" } },
+  "nt": { "tool": "nt_buildings_find", "arguments": { "municipality": "Vilniaus m. sav." } },
+  "regitra": { "tool": "regitra_vehicle_count", "arguments": { "make": "TESLA" } },
+  "statyba": { "tool": "statyba_building_condition", "arguments": { "address": "Gedimino pr. 9", "place": "Vilnius" } },
+  "etar": { "tool": "etar_search", "arguments": { "query": "darbo kodeksas" } },
+  "miskai": {
+    "tool": "miskai_permits_near",
+    "arguments": { "latitude": 54.9, "longitude": 24.5, "radius_km": 5 }
+  },
+  "autoplius": { "tool": "autoplius_search", "arguments": { "query": "Golf" }, "homeOnly": true },
+  "barbora": { "tool": "barbora_search", "arguments": { "query": "pienas" }, "homeOnly": true },
+  "domoplius": { "tool": "domoplius_search", "arguments": {}, "homeOnly": true },
+  "kakava": { "tool": "kakava_search", "arguments": { "query": "koncertas" }, "homeOnly": true },
+  "senukai": { "tool": "senukai_search", "arguments": { "query": "gręžtuvas" }, "homeOnly": true },
+  "skelbiu": { "tool": "skelbiu_search", "arguments": { "query": "dviratis" }, "homeOnly": true },
+  "vinted": { "tool": "vinted_search", "arguments": { "country": "lt", "query": "nike" }, "homeOnly": true }
+}

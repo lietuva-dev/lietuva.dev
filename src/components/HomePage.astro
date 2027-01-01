@@ -1,0 +1,25 @@
+---
+// The home page in one language: / and /lt.
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
+import Hero from '#components/Hero.astro'
+import Registry from '#components/Registry.astro'
+import Base from '#layouts/Base.astro'
+import { getSystems } from '#lib/catalog.ts'
+import { type Lang, localSystem } from '#lib/i18n.ts'
+import { homeData } from '#lib/structured-data.ts'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const systems = (await getSystems()).map((s) => localSystem(s, lang))
+---
+<Base path="/" lang={lang} data={homeData(systems, lang)}>
+  <Header lang={lang} path="/" />
+  <main id="main">
+    <Hero lang={lang} />
+    <Registry lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>

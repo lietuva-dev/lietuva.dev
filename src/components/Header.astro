@@ -1,15 +1,25 @@
 ---
 import styles from '#components/Header.module.css'
 import GitHub from '#components/icons/GitHub.astro'
+import { type Lang, localPath, UI } from '#lib/i18n.ts'
 import { ORGS } from '#lib/site.ts'
+
+interface Props {
+  lang: Lang
+  /** This page's English path; the language link leads to the same page in the other language. */
+  path: string
+}
+const { lang, path } = Astro.props
+const other: Lang = lang === 'lt' ? 'en' : 'lt'
 ---
 <header class={styles.header} data-header>
   <div class={styles.bar}>
-    <a class={styles.brand} href="/" aria-label="lietuva.dev home">
+    <a class={styles.brand} href={localPath('/', lang)} aria-label={UI[lang].home}>
       <img src="/favicon.svg" alt="" width="30" height="30" />
       <span>lietuva<span class={styles.tld}>.dev</span></span>
     </a>
-    <nav class={styles.nav} aria-label="GitHub">
+    <nav class={styles.nav} aria-label="GitHub, EN / LT">
+      <a class={styles.link} href={localPath(path, other)} hreflang={other} lang={other} aria-label={other === 'lt' ? 'Lietuviškai' : 'In English'}>{other.toUpperCase()}</a>
       <a class={styles.link} href={ORGS.mcp} aria-label="lietuva-mcp on GitHub"><GitHub /><span><span class={styles.long}>lietuva-</span>mcp</span></a>
       <a class={styles.link} href={ORGS.dev} aria-label="lietuva-dev on GitHub"><GitHub /><span><span class={styles.long}>lietuva-</span>dev</span></a>
     </nav>

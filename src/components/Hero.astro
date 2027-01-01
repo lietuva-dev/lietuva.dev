@@ -1,18 +1,24 @@
 ---
 import styles from '#components/Hero.module.css'
 import WorksWith from '#components/WorksWith.astro'
+import { type Lang, UI } from '#lib/i18n.ts'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = UI[lang]
 ---
 <section class={styles.hero} aria-labelledby="hero-title">
   <div class={styles.copy} data-hero-copy>
     <h1 id="hero-title" class={styles.title}>
-      <span class={styles.line}>Lithuanian systems,</span>
-      <span class={styles.mark}>readable by AI</span>.
+      <span class={styles.line}>{t.heroLine}</span>
+      <span class={styles.mark}>{t.heroMark}</span>.
     </h1>
     <p class={styles.lead}>
-      We're connecting the country's portals and registries into one modern registry, so the state, businesses and
-      people can modernize faster.
+      {t.lead}
     </p>
-    <WorksWith />
+    <WorksWith lang={lang} />
   </div>
   <div class={styles.stage}>
     <canvas class={styles.map} data-map aria-hidden="true"></canvas>

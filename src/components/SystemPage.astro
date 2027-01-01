@@ -1,0 +1,63 @@
+---
+// A system's own page in one language: what to ask, what an AI can do with it, its tools, and how to install it.
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
+import InstallPanel from '#components/InstallPanel.astro'
+import Base from '#layouts/Base.astro'
+import type { System } from '#lib/catalog.ts'
+import { type Lang, localPath, localSystem, ltText, pageTitle, provenance, UI } from '#lib/i18n.ts'
+import { systemData } from '#lib/structured-data.ts'
+import styles from '#styles/system-page.module.css'
+import { codeSpans } from '#tools/catalog.mjs'
+
+interface Props {
+  system: System
+  lang: Lang
+}
+const { lang } = Astro.props
+const system = localSystem(Astro.props.system, lang)
+const t = UI[lang]
+const path = `/mcp/${system.name}`
+const text = ltText(system.name)
+const questions = lang === 'lt' ? (text?.questions ?? []) : []
+---
+<Base path={path} lang={lang} translated={text !== null} title={pageTitle(system, lang)} description={system.description} data={systemData(system, lang)}>
+  <Header lang={lang} path={text ? path : '/'} />
+  <main id="main" class={styles.page}>
+    <a class={styles.back} href={`${localPath('/', lang)}#registry`}>{t.registry}</a>
+    <article class={styles.panel}>
+      <div class={styles.head}>
+        <span class={styles.icon}><img src={system.icon} alt="" width="32" height="32" /></span>
+        <div>
+          <h1 class={styles.title}>{system.title}</h1>
+          <p class={styles.kind}>{system.kind}</p>
+        </div>
+      </div>
+      <p class={styles.description}>{system.description}</p>
+      {questions.length > 0 && (
+        <>
+          <h2 class={styles.h2}>{t.questions}</h2>
+          <ul class={styles.tools}>
+            {questions.map((q) => <li><span>„{q}“</span></li>)}
+          </ul>
+        </>
+      )}
+      <h2 class={styles.h2}>{t.install}</h2>
+      <InstallPanel system={system} lang={lang} />
+      <h2 class={styles.h2}>{t.tools}</h2>
+      <ul class={styles.tools} lang="en">
+        {system.tools.map((tool) => <li><code>{tool.name}</code><span>{codeSpans(tool.description).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</span></li>)}
+      </ul>
+      <p class={styles.note}>
+        {provenance(system, lang)}
+        {system.dataLicence && <> {t.data}: {system.dataLicence}.</>}
+      </p>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  import { wireCopy } from '#scripts/install.ts'
+  wireCopy()
+</script>

@@ -17,6 +17,7 @@ npm test          # catalog parser and Worker
 npm run build     # static site in dist/; reads the registry from the lietuva-mcp org (GitHub API + npm)
 npm run preview   # serve dist/ at http://localhost:4321
 npm run qa        # Chrome at 1440/1024/768/390: overflow, console errors, tap targets, the install dialog
+npm run health    # asks every published server one real question
 ```
 
 `CATALOG=fixture.json npm run build` builds from a saved catalog instead of the network.
@@ -28,6 +29,10 @@ npm run qa        # Chrome at 1440/1024/768/390: overflow, console errors, tap t
 - `src/lib/`: site facts, the registry loader, and the agent files' Markdown.
 - `src/pages/`: the home page, one page per system, and the agent files: `llms.txt`, `llms-full.txt`,
   `AGENTS.md`, `mcp.json`, a `.md` twin of every page, `sitemap.xml`, `robots.txt`.
+- `src/data/lt.json`: each system's Lithuanian text, for its page under `/lt`. A system without one is shown in
+  English only, so add an entry when a server joins.
+- `tools/health.mjs`: run every morning by `.github/workflows/health.yml`, which opens an issue when a server stops
+  answering and closes it when all of them answer again.
 - `tools/catalog.mjs`: reads the lietuva-mcp org; `data/seed.json` fills in until each server has its own
   `lietuva` field.
 - `worker/`: a Cloudflare Worker for `Accept: text/markdown` and `Link` headers, for when the site moves to
@@ -39,3 +44,7 @@ Cross-directory imports use `#` paths (`#components/Header.astro`, `#lib/site.ts
 
 GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to main, daily, and on
 `repository_dispatch: mcp-updated`, with `CNAME` and `.nojekyll` from `public/`.
+
+## Visits
+
+Counted with Cloudflare Web Analytics, which sets no cookies. Its public token is in `src/lib/site.ts`.

@@ -1,0 +1,15 @@
+---
+// Only systems with Lithuanian text in src/data/lt.json have a page here.
+import SystemPage from '#components/SystemPage.astro'
+import { getSystems, type System } from '#lib/catalog.ts'
+import { ltText } from '#lib/i18n.ts'
+
+export async function getStaticPaths() {
+  const systems = (await getSystems()).filter((s) => ltText(s.name))
+  return systems.map((system) => ({ params: { name: system.name }, props: { system } }))
+}
+interface Props {
+  system: System
+}
+---
+<SystemPage system={Astro.props.system} lang="lt" />

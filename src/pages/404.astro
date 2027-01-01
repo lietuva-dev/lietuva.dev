@@ -4,13 +4,13 @@ import Header from '#components/Header.astro'
 import Base from '#layouts/Base.astro'
 import styles from '#styles/system-page.module.css'
 ---
-<Base path="/404" title="Not found · lietuva.dev">
-  <Header />
+<Base path="/404" title="Not found · lietuva.dev" translated={false}>
+  <Header lang="en" path="/" />
   <main id="main" class={styles.page}>
     <div class={styles.panel}>
       <h1 class={styles.title}>Not found</h1>
       <p class={styles.description}>That page is not here. <a href="/">Back to the registry</a>.</p>
     </div>
   </main>
-  <Footer />
+  <Footer lang="en" />
 </Base>
