@@ -28,7 +28,7 @@ jobs:
           CODE: ${{ steps.health.outputs.code }}
         run: |
           title='Servers that do not answer'
-          open="$(gh issue list --state open --author 'app/github-actions' --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")"
+          open="$(gh issue list --state open --author 'github-actions[bot]' --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")"
           if [ "$CODE" = 0 ]; then
             if [ -n "$open" ]; then gh issue close "$open" --comment 'Every server answers again.'; fi
           elif [ -n "$open" ]; then
