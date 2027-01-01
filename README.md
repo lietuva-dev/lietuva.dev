@@ -36,15 +36,16 @@ npm run health    # asks every published server one real question
 - `tools/catalog.mjs`: reads the lietuva-mcp org; `data/seed.json` fills in until each server has its own
   `lietuva` field.
 - `worker/`: the Cloudflare Worker in front of `dist/`: Markdown for `Accept: text/markdown`, `Link` headers,
-  `/.well-known/search`, and the registry as an MCP server at `POST /mcp`. GitHub Pages can do none of these.
+  `/.well-known/search`, and the registry as an MCP server at `POST /mcp`.
 - `src/lib/discovery.ts`: the files under `/.well-known` that agents look for, and `src/agent-skills/` the skill.
 
 Cross-directory imports use `#` paths (`#components/Header.astro`, `#lib/site.ts`), declared in `package.json`.
 
 ## Hosting
 
-GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to main, daily, and on
-`repository_dispatch: mcp-updated`, with `CNAME` and `.nojekyll` from `public/`.
+Cloudflare Workers, in Selan's account, deployed by `.github/workflows/deploy.yml` on every push to main, daily, and on
+`repository_dispatch: mcp-updated`. It needs the repository secret `CLOUDFLARE_API_TOKEN`. By hand:
+`npm run deploy:worker`, after `npx wrangler login`.
 
 ## Visits
 
