@@ -10,7 +10,7 @@ const { lang } = Astro.props
 const t = UI[lang]
 ---
 <section class={styles.hero} aria-labelledby="hero-title">
-  <div class={styles.copy} data-hero-copy>
+  <div class={styles.copy}>
     <h1 id="hero-title" class={styles.title}>
       <span class={styles.line}>{t.heroLine}</span>
       <span class={styles.mark}>{t.heroMark}</span>.
@@ -21,12 +21,12 @@ const t = UI[lang]
     <WorksWith lang={lang} />
   </div>
   <div class={styles.stage}>
-    <canvas class={styles.map} data-map aria-hidden="true"></canvas>
+    <canvas class={styles.map} data-map={t.ai} aria-hidden="true"></canvas>
   </div>
 </section>
 
 <script>
   import { startMap } from '#scripts/map/index.ts'
   const canvas = document.querySelector<HTMLCanvasElement>('[data-map]');
-  if (canvas) startMap(canvas, document.querySelector<HTMLElement>('[data-hero-copy]'));
+  if (canvas) startMap(canvas);
 </script>
