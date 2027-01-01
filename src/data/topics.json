@@ -1,0 +1,73 @@
+[
+  {
+    "en": "Companies and tax",
+    "lt": "Įmonės ir mokesčiai",
+    "systems": {
+      "jar": {
+        "en": "What were this company's revenue and profit?",
+        "lt": "Kokios buvo šios įmonės pajamos ir pelnas?"
+      },
+      "vmi": { "en": "Does this company owe any tax?", "lt": "Ar ši įmonė skolinga VMI?" },
+      "sodra": {
+        "en": "How many people work there, and for what pay?",
+        "lt": "Kiek žmonių dirba įmonėje ir už kiek?"
+      }
+    }
+  },
+  {
+    "en": "Homes, land and forest",
+    "lt": "Būstas, žemė ir miškas",
+    "systems": {
+      "nt": { "en": "What may this plot of land be used for?", "lt": "Kokia šio žemės sklypo paskirtis?" },
+      "statyba": { "en": "Was a building permit issued here?", "lt": "Ar čia išduotas statybos leidimas?" },
+      "miskai": {
+        "en": "Is any forest near my home due to be felled?",
+        "lt": "Ar prie mano sodybos leista kirsti mišką?"
+      },
+      "domoplius": {
+        "en": "Which two-room flats are for rent in Vilnius?",
+        "lt": "Kokie dviejų kambarių butai nuomojami Vilniuje?"
+      }
+    }
+  },
+  {
+    "en": "Law and open data",
+    "lt": "Teisė ir atviri duomenys",
+    "systems": {
+      "etar": {
+        "en": "What did this law say in January 2024?",
+        "lt": "Kokia įstatymo redakcija galiojo 2024 m. sausį?"
+      },
+      "lt-law": {
+        "en": "How much notice do I give when I leave a job?",
+        "lt": "Prieš kiek laiko įspėti išeinant iš darbo?"
+      },
+      "dataportal": {
+        "en": "What does the state publish about road accidents?",
+        "lt": "Ką valstybė skelbia apie eismo įvykius?"
+      }
+    }
+  },
+  {
+    "en": "Cars",
+    "lt": "Automobiliai",
+    "systems": {
+      "regitra": { "en": "How many Teslas are registered in Lithuania?", "lt": "Kiek „Tesla“ registruota Lietuvoje?" },
+      "autoplius": { "en": "Find a diesel Golf under €5,000.", "lt": "Rask dyzelinį „Golf“ iki 5000 €." }
+    }
+  },
+  {
+    "en": "Shopping and going out",
+    "lt": "Pirkiniai ir laisvalaikis",
+    "systems": {
+      "barbora": { "en": "Which butter is cheapest per kilogram?", "lt": "Koks sviestas pigiausias už kilogramą?" },
+      "senukai": { "en": "Find a cordless drill under €100.", "lt": "Rask akumuliatorinį gręžtuvą iki 100 €." },
+      "skelbiu": {
+        "en": "Is there a child's bike in Vilnius under €80?",
+        "lt": "Ar yra vaikiškas dviratis Vilniuje iki 80 €?"
+      },
+      "vinted": { "en": "Is this jumper still for sale?", "lt": "Ar šis džemperis dar neparduotas?" },
+      "kakava": { "en": "What concerts are on in Kaunas this weekend?", "lt": "Kokie koncertai Kaune šį savaitgalį?" }
+    }
+  }
+]

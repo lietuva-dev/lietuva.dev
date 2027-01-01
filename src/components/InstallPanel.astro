@@ -10,7 +10,7 @@ interface Props {
 }
 const { system, lang } = Astro.props
 const t = UI[lang]
-const { ask, config } = installText(system)
+const { ask, config } = installText(system, lang)
 ---
 <div class={styles.panel}>
   {
@@ -21,11 +21,13 @@ const { ask, config } = installText(system)
           <pre>{ask}</pre>
           <button class={styles.copy} type="button" data-copy={ask} data-copied={t.copied} data-press={t.press}>{t.copy}</button>
         </div>
-        <p class={styles.label}>{t.config}</p>
+        <details class={styles.more}>
+          <summary>{t.config}</summary>
         <div class={styles.code}>
           <pre>{config}</pre>
           <button class={styles.copy} type="button" data-copy={config} data-copied={t.copied} data-press={t.press}>{t.copy}</button>
         </div>
+        </details>
       </>
     ) : (
       <p class={styles.soon}>
