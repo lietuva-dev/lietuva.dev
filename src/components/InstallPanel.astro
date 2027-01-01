@@ -2,36 +2,39 @@
 import styles from '#components/InstallPanel.module.css'
 // How to add one system to your AI: a sentence to paste into it, or the config block for an MCP client.
 import { installText, type System } from '#lib/catalog.ts'
+import { type Lang, provenance, UI } from '#lib/i18n.ts'
 
 interface Props {
   system: System
+  lang: Lang
 }
-const { system } = Astro.props
+const { system, lang } = Astro.props
+const t = UI[lang]
 const { ask, config } = installText(system)
 ---
 <div class={styles.panel}>
   {
     system.published ? (
       <>
-        <p class={styles.label}>Ask your AI to install it</p>
+        <p class={styles.label}>{t.ask}</p>
         <div class:list={[styles.code, styles.ask]}>
           <pre>{ask}</pre>
-          <button class={styles.copy} type="button" data-copy={ask}>Copy</button>
+          <button class={styles.copy} type="button" data-copy={ask} data-copied={t.copied} data-press={t.press}>{t.copy}</button>
         </div>
-        <p class={styles.label}>Or add it to your MCP config</p>
+        <p class={styles.label}>{t.config}</p>
         <div class={styles.code}>
           <pre>{config}</pre>
-          <button class={styles.copy} type="button" data-copy={config}>Copy</button>
+          <button class={styles.copy} type="button" data-copy={config} data-copied={t.copied} data-press={t.press}>{t.copy}</button>
         </div>
       </>
     ) : (
       <p class={styles.soon}>
-        Not on npm yet, so it can't be installed with one command. Watch it on GitHub for the first release.
+        {t.soon}
       </p>
     )
   }
   <p class={styles.source}>
-    {system.repo && <a href={system.repo}>Source on GitHub</a>}
-    {system.author && <span class={styles.by}>{system.official ? `Official server, run by ${system.author}` : `Made by ${system.author}, listed after a review by lietuva.dev`}</span>}
+    {system.repo && <a href={system.repo}>{t.source}</a>}
+    {system.author && <span class={styles.by}>{provenance(system, lang)}</span>}
   </p>
 </div>

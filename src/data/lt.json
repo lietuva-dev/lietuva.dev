@@ -1,0 +1,141 @@
+{
+  "dataportal": {
+    "seo": "Valstybės atviri duomenys per ChatGPT ir Claude",
+    "kind": "Atviri duomenys ir oficialioji statistika",
+    "summary": "Ieškok valstybės atvirų duomenų bei oficialiosios statistikos ir skaityk jų lenteles.",
+    "description": "Oficialus Lietuvos duomenų portalo MCP serveris, kurį prižiūri Valstybės duomenų agentūra: duomenų rinkinių, klasifikatorių ir juos skelbiančių įstaigų paieška, rinkinio aprašymas ir jo lentelių duomenys.",
+    "questions": [
+      "Kokius duomenis apie eismo įvykius skelbia valstybė?",
+      "Kokie stulpeliai yra šiame duomenų rinkinyje?"
+    ]
+  },
+  "jar": {
+    "seo": "Įmonės paieška Registrų centre per ChatGPT ir Claude",
+    "kind": "Juridinių asmenų registras",
+    "summary": "Rask įmonę pagal pavadinimą ar kodą, pamatyk jos duomenis ir naujausias finansines ataskaitas.",
+    "description": "Juridinių asmenų registro atviri duomenys: įmonės paieška pagal pavadinimą ar kodą, teisinis statusas, adresas, įstatinis kapitalas, paskutinių metų balansas bei pelno ataskaita ir ar įmonė vėluoja jas pateikti.",
+    "questions": [
+      "Kokia yra įmonės 121215434 būklė registre?",
+      "Ar ši įmonė nevėluoja pateikti finansinių ataskaitų?",
+      "Kokios buvo šios įmonės pajamos ir pelnas?"
+    ]
+  },
+  "nt": {
+    "seo": "Nekilnojamojo turto registro duomenys per ChatGPT ir Claude",
+    "kind": "Nekilnojamojo turto registras",
+    "summary": "Rask pastatus ir žemės sklypus pagal savivaldybę, paskirtį, metus ar energinę klasę.",
+    "description": "Nekilnojamojo turto registro atviri duomenys: pastato paskirtis, aukštai, statybos ir atnaujinimo metai, energinė klasė ir plotai, žemės sklypo paskirtis, plotas ir naudmenos. Galima ir suskaičiuoti, kiek jų yra savivaldybėje ar seniūnijoje.",
+    "questions": [
+      "Kiek A++ klasės namų pastatyta Kauno rajone 2024 metais?",
+      "Kokia šio žemės sklypo paskirtis ir plotas?"
+    ]
+  },
+  "autoplius": {
+    "seo": "Autoplius.lt automobilių paieška per ChatGPT ir Claude",
+    "kind": "Naudoti automobiliai",
+    "summary": "Ieškok naudotų automobilių pagal kainą, metus bei ridą ir perskaityk skelbimą.",
+    "description": "Naudotų automobilių paieška Autoplius.lt pagal kainą, metus ir ridą bei viso skelbimo duomenys: techninės savybės, VIN, jei jis nurodytas, ir aprašymas.",
+    "questions": ["Rask dyzelinį Golf iki 5000 € su mažiausia rida.", "Palygink šiuos tris skelbimus."]
+  },
+  "barbora": {
+    "seo": "Barbora.lt prekių ir kainų paieška per ChatGPT ir Claude",
+    "kind": "Maisto prekės internetu",
+    "summary": "Ieškok maisto prekių: įprasta kaina, kaina su kortele, kaina už kilogramą, akcijos ir likutis.",
+    "description": "Barbora.lt prekių paieška: įprasta kaina, kaina su AČIŪ kortele, kaina už kilogramą ar litrą, akcijos perkant kelis vienetus, ar prekė yra sandėlyje, ir nuoroda į ją.",
+    "questions": ["Koks sviestas pigiausias skaičiuojant už kilogramą?", "Kuriai kavai dabar taikoma akcija?"]
+  },
+  "domoplius": {
+    "seo": "Domoplius.lt butų ir namų paieška per ChatGPT ir Claude",
+    "kind": "Nekilnojamasis turtas",
+    "summary": "Ieškok parduodamo ar nuomojamo būsto pagal tipą ir miestą ir perskaityk skelbimą.",
+    "description": "Domoplius.lt butų, namų, sklypų, komercinių patalpų ir garažų paieška pagal sandorį, miestą ir rajoną bei skelbimo duomenys: kaina, kaina už m², plotas, kambariai, aukštas ir aprašymas.",
+    "questions": [
+      "Kokie dviejų kambarių butai nuomojami Vilniuje, Žirmūnuose?",
+      "Kokia šio buto kaina už kvadratinį metrą?"
+    ]
+  },
+  "kakava": {
+    "seo": "Kakava.lt renginių ir bilietų paieška per ChatGPT ir Claude",
+    "kind": "Renginių bilietai",
+    "summary": "Ieškok renginių, jų datų, vietų, kainų ir nuorodų į bilietus.",
+    "description": "Kakava.lt renginių paieška ir vieno renginio duomenys: datos ir laikai, vieta ir miestas, mažiausia kaina, organizatorius ir nuoroda į bilietus.",
+    "questions": ["Kokie koncertai vyks Kaune šį savaitgalį?", "Kiek kainuoja pigiausias bilietas į šį spektaklį?"]
+  },
+  "regitra": {
+    "seo": "Regitros automobilių statistika per ChatGPT ir Claude",
+    "kind": "Kelių transporto priemonių registras",
+    "summary": "Suskaičiuok registruotus automobilius pagal markę ir modelį bei jų sandorius pagal datą ir mokėjimą.",
+    "description": "„Regitros“ atviri duomenys: kiek registruota transporto priemonių pagal markę ir modelį, kiek išduota jų sandorių dokumentų pagal rūšį, dieną, šalį, mokėjimo būdą ir sumą. Tik skaičiai, niekada ne konkretus automobilis ar žmogus.",
+    "questions": [
+      "Kiek „Tesla“ automobilių registruota Lietuvoje?",
+      "Kiek automobilių sandorių sudaryta praėjusį mėnesį?"
+    ]
+  },
+  "senukai": {
+    "seo": "Senukai.lt prekių ir kainų paieška per ChatGPT ir Claude",
+    "kind": "Namų ir statybos prekės",
+    "summary": "Ieškok prekių: įprasta kaina, kaina su kortele ir pagrindinės savybės.",
+    "description": "Senukai.lt prekių paieška: įprasta kaina, kaina su lojalumo kortele, pagrindinės savybės ir nuoroda į prekę. Veikia iš tavo tinklo, nes Senukai.lt neįsileidžia debesijos adresų.",
+    "questions": ["Rask akumuliatorinį gręžtuvą iki 100 €.", "Kuri iš šių žoliapjovių turi didesnę bateriją?"]
+  },
+  "skelbiu": {
+    "seo": "Skelbiu.lt skelbimų paieška per ChatGPT ir Claude",
+    "kind": "Skelbimai",
+    "summary": "Ieškok skelbimų pagal žodžius bei kainą ir perskaityk skelbimą.",
+    "description": "Skelbiu.lt skelbimų paieška pagal žodžius ir prašomą kainą bei vieno skelbimo duomenys: kaina, miestas, savybės ir aprašymas.",
+    "questions": ["Rask vaikišką dviratį Vilniuje iki 80 €.", "Ką pardavėjas rašo apie šios prekės būklę?"]
+  },
+  "sodra": {
+    "seo": "Sodros duomenys apie įmonę ir atlyginimo skaičiavimas per ChatGPT ir Claude",
+    "kind": "Draudėjų duomenys",
+    "summary": "Darbdavio Sodros duomenys, atlyginimo skaičiavimas, terminai ir SAM pranešimo juodraštis.",
+    "description": "Sodros atviri duomenys apie bet kurį darbdavį: apdraustųjų skaičius, vidutinis atlyginimas, įmokos ir skola. Taip pat darbuotojo mėnesio atlyginimas su mokesčiais, SAM, 1-SD ir 2-SD terminai, o prisijungus prie savo EDAS paskyros – nepasirašytas SAM juodraštis.",
+    "questions": [
+      "Kiek žmonių dirba įmonėje ir koks jos vidutinis atlyginimas?",
+      "Ar ši įmonė skolinga Sodrai?",
+      "Kiek liks į rankas nuo 2500 € ant popieriaus?"
+    ]
+  },
+  "statyba": {
+    "seo": "Statybos leidimai ir energinio naudingumo sertifikatai per ChatGPT ir Claude",
+    "kind": "Statybos leidimai ir energinis naudingumas",
+    "summary": "Pastato statybos leidimai, energinio naudingumo sertifikatai ir būklė pagal pastatą, sklypą ar adresą.",
+    "description": "Statybos sektoriaus vystymo agentūros atviri duomenys: statybos leidimai, statybos užbaigimo deklaracijos ir kiti „Infostatybos“ dokumentai pagal pastatą, sklypą ar adresą, energinio naudingumo sertifikatai ir pastato nusidėvėjimas.",
+    "questions": ["Ar šiam sklypui išduotas statybos leidimas?", "Kokia šio namo energinio naudingumo klasė?"]
+  },
+  "etar": {
+    "seo": "Teisės aktų paieška (e-TAR) per ChatGPT ir Claude",
+    "kind": "Teisės aktai",
+    "summary": "Ieškok Lietuvos teisės aktų ir skaityk aktą, jo suvestinę redakciją ar vieną straipsnį.",
+    "description": "Teisės aktų registro (e-tar.lt) paieška pagal pavadinimą, rūšį, priėmusią instituciją, būseną ir datą bei paties akto tekstas: kokia redakcija galiojo bet kurią dieną arba vienas jo straipsnis.",
+    "questions": ["Ką sako Darbo kodekso 57 straipsnis?", "Kokia šio įstatymo redakcija galiojo 2024 m. sausio 1 d.?"]
+  },
+  "miskai": {
+    "seo": "Leidimai kirsti mišką per ChatGPT ir Claude",
+    "kind": "Leidimai kirsti mišką",
+    "summary": "Galiojantys leidimai kirsti mišką sklype, šalia vietos ar rajone: kirtimo rūšis, medžiai, plotas ir tūris.",
+    "description": "Valstybinės miškų tarnybos galiojančių leidimų kirsti mišką žemėlapis: ką leidžiama kirsti sklype ar miško kvartale, kokie leidimai galioja šalia nurodytos vietos ir kiek jų iš viso savivaldybėje ar girininkijoje.",
+    "questions": ["Ar netoli mano sodybos leista kirsti mišką?", "Kiek plynųjų kirtimų leista Varėnos rajone?"]
+  },
+  "vinted": {
+    "seo": "Vinted skelbimų paieška per ChatGPT ir Claude",
+    "kind": "Dėvėtų daiktų turgus",
+    "summary": "Ieškok Vinted skelbimų 25 šalyse ir pamatyk, ar daiktas dar parduodamas.",
+    "description": "Vinted paieška bet kurioje iš 25 šalių ir skelbimo duomenys: kaina, būklė, prekės ženklas ir ar daiktas dar parduodamas.",
+    "questions": ["Rask „Nike“ džemperį, M dydžio, iki 15 €.", "Ar šis daiktas dar neparduotas?"]
+  },
+  "vmi": {
+    "seo": "VMI skolos ir sumokėti mokesčiai pagal įmonės kodą per ChatGPT ir Claude",
+    "kind": "Mokesčių mokėtojų duomenys",
+    "summary": "Įmonės mokesčių mokėtojo duomenys, mokestinė nepriemoka ir sumokėti mokesčiai pagal jos kodą.",
+    "description": "VMI atviri duomenys apie įmonę: mokesčių mokėtojo registro įrašas su PVM kodu ir veiklomis, dabartinė mokestinė nepriemoka ir kiekvienais metais sumokėti mokesčiai.",
+    "questions": ["Ar ši įmonė skolinga VMI?", "Kiek mokesčių ji sumokėjo pernai?", "Koks šios įmonės PVM kodas?"]
+  },
+  "lt-law": {
+    "seo": "Lietuvos kodeksai ir įstatymai po straipsnį per ChatGPT ir Claude",
+    "kind": "Lietuvos teisė, straipsnis po straipsnio",
+    "summary": "Rask ir perskaityk bet kurį Lietuvos kodekso ar įstatymo straipsnį ir sužinok, ar jis galioja šiandien.",
+    "description": "Lietuvos kodeksai, įstatymai ir Vyriausybės patvirtintos taisyklės po vieną straipsnį, su žyma, ar tekstas galioja šiandien, ir nuoroda į e-tar.lt. Taip pat sąvokos, nuorodos tarp aktų, būsimi pakeitimai ir Seimo balsavimai. Neoficiali kopija iš TAR atvirų duomenų.",
+    "questions": ["Koks įspėjimo terminas išeinant iš darbo?", "Ar šis straipsnis dar galioja?"]
+  }
+}

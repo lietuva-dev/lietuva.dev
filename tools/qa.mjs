@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 
 const BASE = (process.argv[2] ?? 'http://localhost:4321').replace(/\/$/, '')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const PAGES = ['/', '/mcp/jar']
+const PAGES = ['/', '/mcp/jar', '/lt', '/lt/mcp/jar']
 const WIDTHS = [1440, 1024, 768, 390]
 const PORT = 9333
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -98,7 +98,9 @@ function errors(events, tag) {
   for (const e of events) {
     if (e.method === 'Runtime.exceptionThrown')
       out.push(`${tag}: JS error ${e.params.exceptionDetails.exception?.description?.split('\n')[0]}`)
-    if (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')
+    // The visit counter is blocked by many ad blockers, and the page does not need it.
+    const counter = e.params.entry?.url?.startsWith('https://static.cloudflareinsights.com/')
+    if (e.method === 'Log.entryAdded' && e.params.entry.level === 'error' && !counter)
       out.push(`${tag}: console ${e.params.entry.text} ${e.params.entry.url ?? ''}`)
   }
   return out
@@ -107,7 +109,7 @@ function errors(events, tag) {
 async function checkPage(cdp, { path, width }) {
   const evaluate = async (expression) =>
     (await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value
-  const tag = `${path === '/' ? 'home' : path.slice(1).replace('/', '-')}-${width}`
+  const tag = `${path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')}-${width}`
   cdp.events.length = 0
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width,

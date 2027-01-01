@@ -1,18 +1,24 @@
 ---
 import styles from '#components/Contribute.module.css'
 import GitHub from '#components/icons/GitHub.astro'
+import { type Lang, UI } from '#lib/i18n.ts'
 import { CONTRIBUTING, SUGGEST } from '#lib/site.ts'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = UI[lang]
 ---
 <div class={styles.contribute}>
   <div>
-    <h3 class={styles.title}>Contributions are welcome</h3>
+    <h3 class={styles.title}>{t.contribute}</h3>
     <p class={styles.text}>
-      Know a Lithuanian portal or registry an AI should be able to read? Suggest it, or build it with us. Everything
-      here is open source.
+      {t.contributeText}
     </p>
   </div>
   <div class={styles.links}>
-    <a class={styles.primary} href={SUGGEST}>Suggest a system</a>
-    <a class={styles.secondary} href={CONTRIBUTING}><GitHub />How to contribute</a>
+    <a class={styles.primary} href={SUGGEST}>{t.suggest}</a>
+    <a class={styles.secondary} href={CONTRIBUTING}><GitHub />{t.how}</a>
   </div>
 </div>

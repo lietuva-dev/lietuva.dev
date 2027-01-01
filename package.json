@@ -12,6 +12,7 @@
     "check": "astro check",
     "test": "node --test \"test/**/*.test.mjs\"",
     "qa": "node tools/qa.mjs",
+    "health": "node tools/health.mjs",
     "deploy:worker": "npm run build && npx -y wrangler@4 deploy",
     "lint": "biome check",
     "format": "biome check --write"
