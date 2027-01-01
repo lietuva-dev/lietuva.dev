@@ -9,10 +9,15 @@ import { pathToFileURL } from 'node:url'
 const TIMEOUT_MS = 70_000
 const AT_ONCE = 5
 
-/** ok, refused (a site that is known to turn cloud addresses away did so) or failed. */
-export function verdict(check, answer) {
+/**
+ * ok, refused (a site that is known to turn cloud addresses away did so) or failed. The state's open-data API turns them
+ * away with a 500, so in the cloud a 500 from a site marked `homeOnly` is a refusal; anywhere else it is a failure.
+ */
+export function verdict(check, answer, cloud = Boolean(process.env.GITHUB_ACTIONS)) {
   if (!answer.isError) return 'ok'
-  const refused = /HTTP 4(03|29)|refus|turn(s|ed) away|bot check|challenge/i.test(answer.text)
+  const refused =
+    /HTTP 4(03|29)|refus|turn(s|ed) away|bot check|challenge/i.test(answer.text) ||
+    (cloud && /HTTP 500/.test(answer.text))
   return check.homeOnly && refused ? 'refused' : 'failed'
 }
 
