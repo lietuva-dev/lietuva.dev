@@ -17,4 +17,4 @@ export const EMAIL = 'labas@lietuva.dev'
 export const ON_WORKERS = process.env.ON_WORKERS === '1'
 
 /** Cloudflare Web Analytics: counts visits without cookies. The token is public, it is in every page. */
-export const ANALYTICS_TOKEN = '3f9d0113a22442bbb1a9e9cad0e6a2dc'
+export const ANALYTICS_TOKEN = '2f9fa498a8584ef98c0e54842df78709'
